@@ -1,0 +1,368 @@
+<apex:page Controller="Quote_PDF" standardStylesheets="false" applyHtmlTag="false" showHeader="false" docType="html-5.0">
+   
+     <head>
+        <style type="text/css" >
+            .tableWithBorder tr th,
+            .tableWithBorder tr td {
+            border: 0.5px solid black;
+            }
+        </style>
+    </head>
+    <apex:form >
+        <apex:slds />
+        <html>
+            <head>
+                <apex:stylesheet value="{!$Resource.Raj_Petro}"></apex:stylesheet> 
+                <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.0/jquery.min.js"></script>
+            <script type="text/javascript">
+               $(document).on("keypress", "input", function(e){
+                    if(e.which == 13){
+                        event.preventDefault();
+                    }
+                });
+            </script>
+                 
+            </head>
+            <div style="color: red;font-size: 18px;text-align: center;margin-left: 320px;">
+                <apex:pageMessages ></apex:pageMessages> 
+            </div>
+             <div style="display: {!IF(DocType=='Quote', 'block', 'none')}">
+                <body class="slds-scope pdf" style="font-family: Verdana, Geneva, sans-serif;">
+                <div style="width:90%;margin-top:-20px;margin-left: 70px;text-align:center;display:inline-flex;">
+                <div style="min-width:500px;margin:30px auto;text-align:center;">
+                        <div Style="Float:left;">To*:</div>
+                        <apex:inputText value="{!emailId}" label="Enter Email Id" styleClass="slds-input" style="width:100%;Margin-top:5px;" required="false"></apex:inputText>
+                        <div Style="Float:left;">CC*:</div>
+                        <apex:inputText value="{!CC_Addresses}" label="Enter Email Id" styleClass="slds-input" style="width:100%;Margin-top:5px;" required="false"></apex:inputText>
+                        <div Style="Float:left;">BCC*:</div>
+                        <apex:inputText value="{!BCC_Addresses}" label="Enter Email Id" styleClass="slds-input" style="width:100%;Margin-top:5px;" required="false"></apex:inputText>
+                        <div Style="Float:left;"> Subject*:</div>
+                        <apex:inputText value="{!subject}" label="Enter Subject" styleClass="slds-input" style="width:100%;Margin-top:5px;" required="false"></apex:inputText>
+                    <div Style="Float:left;">Body:</div> &nbsp;
+                    <apex:inputtextarea label="RichText"  richtext="true" value="{!body}" id="Body" cols="100" rows="5"/>
+                </div>
+            </div>
+                <div class="default" style="width:80%;border: 0px solid black;padding:0px;margin : auto;">
+                    <div>
+                        <table width="100%">
+                            <tr>
+                                <td style="text-align:right">
+                                 <!--  <apex:image style="width:160px;height:60px" url="{!accountImageURL}"/> -->
+                                    <img src="{!URLFOR($Resource.Raj_Petro_Logo)}" />
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="width:60%; border: 0px solid black;  border-collapse: collapse; border-left:0px solid black;vertical-align:middle;text-align:center">
+                                    <p style="font-size:18px;font-weight:bold">RAJ PETRO SPECIALITIES PVT.LTD.</p>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="text-align:center;margin-top:20px;font-size:16px;font-bold:bold;">
+                                    <p style="font-size:16px;font-bold:bold;">B1 / 101, Boomerang Business Centre,Chandivali Farm Road,Chandivali, Andheri (East),
+                                    </p>
+                                    <p style="font-size:16px;font-bold:bold;"> Mumbai – 400072, Maharashtra, India Ph: +91 22 61993333 Email : exports@rajgrp.com
+                                    </p>
+                                </td>
+                            </tr>
+                        </table>
+                        <table width="100%" style="margin-top:20px;">
+                            <tr>
+                               
+                                <td width="70%">
+                                    <table style="width:100%">
+                                         <tr>
+                                            <th style="width:30%"><p>Supplier : </p></th>
+                                            <td><p>RAJ PETRO SPECIALITIES PVT.LTD.</p></td>
+                                        </tr>
+                                        <tr>
+                                            <th><p>Bill to Party : </p></th>
+                                            <td><p>{!quo.Account.Name}</p></td>
+                                        </tr>
+                                        <tr>
+                                            <th ><p>Billing Address : </p></th>
+                                            <td><p>{!BilltoPartyAddress}</p></td>
+                                        </tr>
+                                      <!--  <tr>
+                                            <th ><p>Contact Person Name :</p> </th>
+                                            <td><p>{!quo.Contact.Name}</p></td>
+                                            
+                                        </tr>
+                                        <tr>
+                                            <th><p>Contact person Email :</p></th>
+                                            <td><p>
+                                                {!quo.Email__c}
+                                                </p>
+                                            </td>
+                                            
+                                        </tr>
+                                       <tr>
+                                            <th><p>Contact person Number :</p></th>
+                                            <td><p>
+                                                {!quo.Phone__c}
+                                                </p>
+                                            </td>
+                                        </tr> -->
+                                    </table>
+                                    
+                                </td>
+                                <td width="19%" style="text-align: left;vertical-align: top;">
+                                    <p>
+                                        <span style="color:black;font-weight: bold;">Quote Date :</span> &nbsp;
+                                        <apex:outputText value="{0,date,dd-MM-yyyy}"> 
+                                            <apex:param value="{!quo.Quote_Date__c}" /> 
+                                        </apex:outputText>
+                                    </p>
+                                    <p>
+                                        <span style="color:black;font-weight: bold;">Quote No :</span> &nbsp;
+                                        {!quo.QuoteNumber}
+                                    </p>
+                                    <p>
+                                        <span style="color:black;font-weight: bold;">Quote version :</span> &nbsp;
+                                        {!quo.Quote_Document_Version__c}
+                                    </p> 
+                                </td>
+                            </tr>
+                        </table>
+                        <div style="margin-top:20px">
+                            <table class="piTable tableWithBorder" width="98%" style="table-paginate: paginate;border-spacing: 0;" >
+                                <thead>
+                                    <tr style="text-align:center;background-color:#EDEAEA" width="10%">
+                                    <th width="4%" style="text-align:right; padding-right: 10px"><p>Sr. No.</p></th>
+                                    <th width="4%" style="text-align:center; padding-right: 10px"><p>SKU CODE</p></th>
+                                    <th width="20%" style="text-align:center; padding-right: 10px"><p>Item Name</p></th>
+                                  <!--  <th width="20%" style="text-align:center; padding-right: 10px"><p>Item Description</p></th> -->
+                                    <th width="4%" style="text-align:center; padding-right: 10px"><p>UOM</p></th>
+                                    <th width="7%" style="text-align:center; padding-right: 10px"><p>Packing</p></th>
+                                    <th width="9%" style="text-align:center; padding-right: 10px"><p>Pallet</p></th>
+                                    <th width="5%" style="text-align:center; padding-right: 10px"><p>No of Pack loaded</p></th>                           
+                                    <th width="5%" style="text-align:center; padding-right: 10px"><p>Quantity</p></th>
+                                    <th width="5%" style="text-align:center; padding-right: 10px"><p>Rate/Unit</p></th>
+                                 <!--   <th width="8%" style="text-align:center; padding-right: 10px"><p>Currency</p></th> -->
+                                    <th width="8%" style="text-align:center; padding-right: 10px"><p>Total Amount</p></th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                    <apex:variable value="{!1}" var="srno"/>
+                                    <apex:repeat value="{!listwrap}" var="q">
+                                    <tr>
+                                        <td style="text-align:center"><p>{!srno}</p></td>
+                                        <td style="text-align:right; padding-right: 20px"><p>{!q.quo.Product2.Code__c}</p></td>
+                                       <!-- <td style="text-align:right; padding-right: 20px"><p>{!q.quo.Product2.Name}</p></td> -->
+                                        <td style="text-align:right; padding-right: 20px"><p>{!q.quo.Display_Name__c}</p></td>
+                                      <!--  <td style="text-align:right; padding-right: 20px"><p>{!q.quo.Product2.Description}</p></td> -->
+                                        <td style="text-align:right; padding-right: 20px"><p>{!q.quo.Sales_UOM__r.name}</p></td>
+                                        <td style="text-align:right; padding-right: 20px"><p>{!q.quo.Container_type__c}</p></td>
+                                        <td style="text-align:right; padding-right: 20px"><p>{!q.quo.Pallet__c}</p></td>
+                                        <td style="text-align:right; padding-right: 20px"><p>{!q.quo.No_of_drums_Text__c}</p></td>
+                                        <td style="text-align:right; padding-right: 20px"><p>{!q.quo.Quantity}</p></td>
+                                        <td style="text-align:right; padding-right: 20px"><p>{!ROUND(q.quo.UnitPrice,2)}</p></td>
+                                       <!-- <td style="text-align:right; padding-right: 20px"><p></p></td> -->
+                                        <td style="text-align:right; padding-right: 20px">{!q.quo.CurrencyIsoCode} {!ROUND(q.quo.TotalPrice,2)}</td>
+                                    </tr>
+                                    <apex:variable value="{!srno+1}" var="srno"/>
+                                </apex:repeat>
+                                    <tr style="background-color:#EDEAEA">
+                                        <td colspan="6"> <p style="text-align:right; padding-right: 20px"><b>Total</b></p></td> 
+                                        <td>&nbsp;&nbsp;&nbsp;</td>
+                                    <!--    <td style="text-align:right; padding-right: 20px"></td> -->
+                                       <td>&nbsp;&nbsp;</td>
+                                        <!-- <td style="text-align:right; padding-right: 20px"></td> -->
+                                        <td>&nbsp;&nbsp;</td>
+                                        <td style="text-align:right; padding-right: 20px"><b>{!ROUND(quo.TotalPrice,2)}</b></td>
+                                     </tr>
+                                    
+                                </tbody>
+                            </table>
+                        </div>
+                      
+                    </div><br/>
+                    <p style="font-size:12px;">Inco Term: {!quo.Inco_Terms__c} - {!quo.Inco_Remark__c}</p> <br/>
+                    <p style="font-size:12px;font-weight:bold">Other Terms and Conditions: </p>
+                    <div class="piTable" style="margin-top:20px">
+                      <table class="piTable" width="98%" style="border: 1px solid black;border-collapse: collapse;" >
+                            <tr>
+                            <td colspan="3" style="border: 1px solid black;  border-collapse: collapse;">
+                            <p style="color:black;font-weight: bold;text-align:left; margin-right: 300px;padding-left: 5px;"> Validity </p>
+                            </td>
+                            <td width="50%" style="text-align:left;border: 1px solid black;  border-collapse: collapse;;padding-left: 5px;">
+                           <!--  The above quotation is valid for order confirmation latest by &nbsp; -->
+                             Quotation is valid for order confirmation latest by
+                                <span style="color:black;font-weight: bold;">
+                                <apex:outputText value="{0,date,dd-MM-yyyy}"> 
+                                <apex:param value="{!quo.Valid_from__c}" />
+                                    </apex:outputText> 
+                                </span>
+                                and shipment valid from India till  
+                                <span style="color:black;font-weight: bold;">
+                                <apex:outputText value="{0,date,dd-MM-yyyy}"> 
+                                <apex:param value="{!quo.Valid_To__c}" />  
+                                </apex:outputText>.
+                                </span>
+                               <!-- Above offer subject to availability of current stock at time of order confirmation. Prices subject to change without prior notice owing to continuing Global volatility in prices.  (However, despatch time required after order confirmation from client will  be informed later)-->
+                               Offer is subject to availability of raw material at time of order confirmation. Prices are subject to change without prior notice owing to continuing global volatility. Dispatch lead time shall be communicated upon order clearance.
+                            </td>
+                            </tr>
+                            <tr>
+                            <td colspan="3" style="border: 1px solid black;  border-collapse: collapse;">
+                            <p style="color:black;font-weight: bold;text-align:left; margin-right: 30px;padding-left: 5px;"> Terms of Payment </p>
+                            </td>
+                            <td width="50%" style="text-align:left;border: 1px solid black;  border-collapse: collapse;padding-left: 5px;">
+                           <!--  100% Payment    -->
+                                <span style="color:black;font-weight: bold;">
+                              <!--  {!quo.Payment_Terms__c}  -->
+                               {!RIGHT( quo.Payment_Terms__c, LEN( quo.Payment_Terms__c)-7)}     
+                                </span>
+                             <!--   (It' select from system) -->
+                            </td>
+                            </tr>
+                            <tr>
+                            <td colspan="3" style="border: 1px solid black;  border-collapse: collapse;">
+                            <p style="color:black;font-weight: bold;text-align:left; margin-right: 30px;padding-left: 5px;"> Quality</p>
+                            </td>
+                            <td width="50%" style="text-align:left;border: 1px solid black;  border-collapse: collapse;padding-left: 5px;">
+                          <!--  As per standard specification -->
+                            As per our standard specification    
+                            </td>
+                            </tr>
+                          <tr style="display:{!IF(qlList[0].Container_type__c != 'Flexi bag' && qlList[0].Container_type__c != 'ISO tank' && qlList[0].Container_type__c != null, '', 'none')};">
+                            <td colspan="3" style="border: 1px solid black;  border-collapse: collapse;">
+                            <p style="color:black;font-weight: bold;text-align:left; margin-right: 30px;padding-left: 5px;"> Quantity</p>
+                            </td>
+                            <td width="50%" style="text-align:left;border: 1px solid black;  border-collapse: collapse;padding-left: 5px;">
+                         <!--   Our offer is based on multiples of FCL Lots only  (OR) Min order Qty 5 MT  -->
+                           <p  style="display:{!IF(qlList[0].Container_type__c = 'LCL', '', 'none')};"> Offer is based on MOQ of 5 MT </p> 
+                           <p  style="display:{!IF(qlList[0].Container_type__c = '20 FT FCL'  || qlList[0].Container_type__c = '40 FT FCL', '', 'none')};"> Offer basis on FCL </p>
+ 
+                            </td>
+                            </tr>
+                          <tr style="display:{!IF(qlList[0].Container_type__c != 'LCL' && qlList[0].Container_type__c != '20 FT FCL'  && qlList[0].Container_type__c != '40 FT FCL' && qlList[0].Container_type__c != null, '', 'none')};">
+                            <td colspan="3" style="border: 1px solid black;  border-collapse: collapse;">
+                            <p style="color:black;font-weight: bold;text-align:left; margin-right: 30px;padding-left: 5px;"> Supplies in Flexi bag /ISO  tanks</p>
+                            </td>
+                            <td width="50%" style="text-align:left;border: 1px solid black;  border-collapse: collapse;padding-left: 5px;">
+                            <p  style="display:{!IF(qlList[0].Container_type__c = 'Flexi bag'  || qlList[0].Container_type__c = 'ISO tank', '', 'none')};">
+                                Volume and Value tolerance +/- 10% acceptable
+                             </p>
+                            </td>
+                            </tr>
+                          <tr style="display:{!IF(qlList[0].Pallet__c = 'Palletised' && qlList[0].Pallet__c != null, '', 'none')};">
+                            <td colspan="3" style="border: 1px solid black;  border-collapse: collapse;">
+                            <p style="color:black;font-weight: bold;text-align:left; margin-right: 30px;padding-left: 5px;"> Palletization Charges</p>
+                            </td>
+                            <td width="50%" style="text-align:left;border: 1px solid black;  border-collapse: collapse;padding-left: 5px;">
+                         <!--   USD 20/MT additional from above price (if required) -->
+                         <!--   To be linked to pallet module in enquiry  --> 
+                            Additional Pallet cost 25$/MT (if required)
+                            </td>
+                            </tr>
+                          <tr>
+                            <td colspan="3" style="border: 1px solid black;  border-collapse: collapse;">
+                            <p style="color:black;font-weight: bold;text-align:left; margin-right: 30px;padding-left: 5px;"> Pre-shipment Inspection Charges</p>
+                            </td>
+                            <td width="50%" style="text-align:left;border: 1px solid black;  border-collapse: collapse;padding-left: 5px;">
+                         <!--   USD 30/MT additional from above price (if required) -->
+                            Additional if required    
+                            </td>
+                            </tr>
+                          <tr>
+                            <td colspan="3" style="border: 1px solid black;  border-collapse: collapse;">
+                            <p style="color:black;font-weight: bold;text-align:left; margin-right: 30px;padding-left: 5px;"> Taxes and Duties</p>
+                            </td>
+                            <td width="50%" style="text-align:left;border: 1px solid black;  border-collapse: collapse;padding-left: 5px;">
+                            All Duties and Taxes outside India are on the buyer’s account. 
+                            </td>
+                            </tr>
+                          <tr>
+                            <td colspan="3" style="border: 1px solid black;  border-collapse: collapse;">
+                            <p style="color:black;font-weight: bold;text-align:left; margin-right: 30px;padding-left: 5px;"> Insurance</p>
+                            </td>
+                            <td width="50%" style="text-align:left;border: 1px solid black;  border-collapse: collapse;padding-left: 5px;">
+                         <!--   To Buyer’s account and Seller account -->
+                         <!--     To be linked to incoterm  -->
+                            <P style="display:{!IF(quo.Inco_Terms__c == 'CIF', '', 'none')};"> CIF&#8594; seller’s account </P>  
+                         <!--  <P style="display:{!IF(quo.Inco_Terms__c == 'CIF', '', 'none')};">Seller’s account </P> -->
+                            <P style="display:{!IF(quo.Inco_Terms__c == 'DDP', '', 'none')};"> DDP&#8594; seller’s account </P>  
+                         <!--  <P style="display:{!IF(quo.Inco_Terms__c == 'DDP', '', 'none')};">Seller’s account </P> -->
+                            <P style="display:{!IF(quo.Inco_Terms__c == 'DAP', '', 'none')};"> DAP&#8594; seller’s account </P> 
+                         <!--  <P style="display:{!IF(quo.Inco_Terms__c == 'DAP', '', 'none')};">Seller’s account </P>  -->
+                           <P style="display:{!IF(quo.Inco_Terms__c == 'DDU', '', 'none')};"> DDU&#8594; seller’s account </P> <!-- 
+                          <!--  <P style="display:{!IF(quo.Inco_Terms__c == 'DDU', '', 'none')};">Seller’s account </P>  -->
+                            <P style="display:{!IF(quo.Inco_Terms__c == 'CFR', '', 'none')};"> CFR&#8594; buyer’s account </P>  
+                         <!--  <P style="display:{!IF(quo.Inco_Terms__c == 'CFR', '', 'none')};">Buyer’s account </P>  -->
+                           <P style="display:{!IF(quo.Inco_Terms__c == 'FOB', '', 'none')};"> FOB&#8594; buyer’s account </P>  
+                          <!--  <P style="display:{!IF(quo.Inco_Terms__c == 'FOB', '', 'none')};">Buyer’s account </P> -->
+                            <P style="display:{!IF(quo.Inco_Terms__c == 'EXW', '', 'none')};"> Ex-works&#8594; buyer’s account </P>  
+                         <!--  <P style="display:{!IF(quo.Inco_Terms__c == 'EXW', '', 'none')};">Buyer’s account </P> -->
+                            </td>
+                            </tr>
+                          <tr style="display:{!IF(quo.Inco_Terms__c = 'FOB' || quo.Inco_Terms__c = 'EXW', '', 'none')};">
+                            <td colspan="3" style="border: 1px solid black;  border-collapse: collapse;">
+                            <p style="color:black;font-weight: bold;text-align:left; margin-right: 30px;padding-left: 5px;"> Shipping line</p>
+                            </td>
+                            <td width="50%" style="text-align:left;border: 1px solid black;  border-collapse: collapse;padding-left: 5px;">
+                            Preferred by supplier
+                            </td>
+                            </tr>
+                          <tr>
+                            <td colspan="3" style="border: 1px solid black;  border-collapse: collapse;">
+                            <p style="color:black;font-weight: bold;text-align:left; margin-right: 30px;padding-left: 5px;"> Free days at destination</p>
+                            </td>
+                            <td width="50%" style="text-align:left;border: 1px solid black;  border-collapse: collapse;padding-left: 5px;">
+                          <!--  Standard free days as per shipping line (if required additional it wil be exact as per actual) -->
+                            Applicable as per carrier standard free days    
+                            </td>
+                            </tr>
+                          <tr>
+                            <td colspan="3" style="border: 1px solid black;  border-collapse: collapse;">
+                            <p style="color:black;font-weight: bold;text-align:left; margin-right: 30px;padding-left: 5px;"> Bank Charges (In case applicable)</p>
+                            </td>
+                            <td width="50%" style="text-align:left;border: 1px solid black;  border-collapse: collapse;padding-left: 5px;">
+                            All Bank Charges outside India including L/C Confirmation, reimbursement and amendment charges are to Buyer’s account
+                            </td>
+                            </tr>
+                          <tr>
+                            <td colspan="3" style="border: 1px solid black;  border-collapse: collapse;">
+                            <p style="color:black;font-weight: bold;text-align:left; margin-right: 30px;padding-left: 5px;"> War Risk Premium/Surcharge</p>
+                            </td>
+                            <td width="50%" style="text-align:left;border: 1px solid black;  border-collapse: collapse;padding-left: 5px;">
+                           <!-- To Buyer’s account and Seller account -->
+                            To Buyer’s account    
+                            </td>
+                            </tr>
+                        </table>
+                    </div>
+                    
+                    <div  class="piTable" style="border:none;margin-top:20px">
+                        <table style="width: 100%">
+                            <tr>
+                                <th style="border:none;"><p>
+                                    
+                                    For RAJ PETRO SPECIALITIES PVT.LTD..</p> </th>
+                            </tr>
+                            <tr>
+                                <th style="border:none;"><p>{!quo.Owner.name}</p> </th>
+                            </tr>
+                            <tr>
+                                <th style="border:none;"><p>Email id: {!quo.Owner.Email} </p></th>
+                            </tr>
+                         <!--   <tr>
+                                <th style="border:none;"><p>Phone No: {!quo.Owner.Phone}</p>  </th>
+                            </tr> -->
+                            
+                            
+                        </table>
+                       
+                    </div>
+                      
+                </div>
+                    <br/>
+               <div style="margin-right:577px"> 
+                    <apex:commandButton action="{!Cancel}" value="Cancel" styleClass="slds-button slds-button_destructive slds-button__icon_right slds-button--brand slds-m-top--medium" style="Margin-top:5px;margin-left: -1px;float:right;" immediate="true"></apex:commandButton>
+                    <apex:commandButton action="{!SavePdf}" value="Save" styleClass="slds-button slds-button_brand" style="Margin-top:5px;float:right;margin-right:5px;" immediate="true"></apex:commandButton>
+                    <apex:commandButton action="{!saveAndSend}" value="Save And Send" styleClass="slds-button slds-button_brand" style="Margin-top:5px;float:right;" ></apex:commandButton>
+                </div>
+                 </body>
+            </div>
+        </html>
+    </apex:form>
+</apex:page>

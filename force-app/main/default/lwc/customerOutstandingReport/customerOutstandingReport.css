@@ -1,0 +1,10 @@
+.slds-truncate {
+    text-align: center;
+    padding: 5px 0px;
+    white-space: wrap;
+}
+
+/* .uiModal--horizontalForm .modal-container {
+    width: 100%;
+    max-width: 1210px !important;
+} */

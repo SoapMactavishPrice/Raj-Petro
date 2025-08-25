@@ -1,0 +1,774 @@
+<template>
+    <div class="my-container" style="width: 100%; margin: 0 auto;">
+        <template if:true={processing}>
+            <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+        </template>
+
+        <template if:true={pageVisible1}>
+            <!-- <lightning-card title="Filters" icon-name="standard:calibration"> -->
+            <div>
+                <div class="toggleicon" onclick={collapse}>
+                    <lightning-icon icon-name="action:filter" alternative-text="Filters" title="Filters"
+                        size="xx-small"></lightning-icon>
+                </div>
+                <lightning-layout multiple-rows="true">
+                    <lightning-layout-item size="12" small-device-size="12" medium-device-size="12"
+                        large-device-size="12">
+                        <lightning-layout class="slds-grid">
+
+                            <lightning-layout-item size="3" small-device-size="12" medium-device-size="3"
+                                large-device-size="3"
+                                class="slds-p-horizontal_small stage-left close custom-left-side-section">
+                                <!-- <lightning-layout-item size="2" style="text-align: end">
+                                </lightning-layout-item> -->
+                                <lightning-card style="position: sticky;">
+                                    <!-- Toggle Icon end-->
+                                    <lightning-layout multiple-rows="true"
+                                        class="custom-lightning-accordion lightning-accordion-hide filter-section">
+                                        <div class="filter-button">
+                                            <lightning-button class="slds-m-top_small slds-m-horizontal_xx-small"
+                                                onclick={handleClick} variant="brand" label="Reset"
+                                                type="button"></lightning-button>
+                                            <lightning-button class="slds-m-top_small slds-m-horizontal_xx-small"
+                                                onclick={searchButton} variant="brand" label="Search"
+                                                type="button"></lightning-button>
+                                        </div>
+                                        <lightning-layout-item size="6" small-device-size="6" medium-device-size="6"
+                                            large-device-size="6" class="slds-var-p-around_small">
+                                            <div>
+                                                <!-- <label class="frm-input-label">SBU</label> -->
+                                                <c-searchable-combobox label="SBU" options={SBUPicklistValues}
+                                                    onchange={handleSBUChange}>
+                                                </c-searchable-combobox>
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item size="6" small-device-size="6" medium-device-size="6"
+                                            large-device-size="6" class="slds-var-p-around_small">
+                                            <div>
+                                                <!-- <label class="frm-input-label">SO status</label> -->
+                                                <!-- <lightning-record-edit-form object-api-name="Order">
+                                                <label>SO Status</label>
+                                                <lightning-input field-name="Status" variant="label-hidden"
+                                                    onchange={handleStatus}
+                                                    ></lightning-input>
+                                                </lightning-record-edit-form> -->
+                                                <lightning-combobox field-name="Status" name="progress"
+                                                    label="SO Status" value={value} placeholder="Select Status"
+                                                    options={soStatus} onchange={handleStatus}></lightning-combobox>
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item size="6" small-device-size="6" medium-device-size="6"
+                                            large-device-size="6" class="slds-var-p-around_small">
+                                            <div>
+                                                <label>Distribution Channel</label>
+                                                <c-lookup-component object-api-name="Distribution_Channel__c"
+                                                    icon-name="standard:product" onrecordselection={handleDCChange}
+                                                    display-fields="Distribution_Code__c"
+                                                    return-fields="Distribution_Code__c">
+                                                </c-lookup-component>
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item size="6" small-device-size="6" medium-device-size="6"
+                                            large-device-size="6" class="slds-var-p-around_small">
+                                            <div>
+                                                <label>Division</label>
+                                                <c-lookup-component object-api-name="Division__c"
+                                                    icon-name="standard:product" onrecordselection={handleDIVChange}
+                                                    display-fields="Division_Code__c" return-fields="Division_Code__c">
+                                                </c-lookup-component>
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item size="6" small-device-size="6" medium-device-size="6"
+                                            large-device-size="6" class="slds-var-p-around_small">
+                                            <div>
+                                                <label>Dispatch Loc.</label>
+                                                <c-lookup-component object-api-name="Plant_Code__c"
+                                                    icon-name="standard:product"
+                                                    onrecordselection={handlePlantSelection}
+                                                    query-fields="['Name','Plant_Code_Name__c']"
+                                                    display-fields="Plant_Code_Name__c"
+                                                    return-fields="Plant_Code_Name__c">
+                                                </c-lookup-component>
+                                            </div>
+                                        </lightning-layout-item>
+
+                                        <lightning-layout-item size="6" small-device-size="6" medium-device-size="6"
+                                            large-device-size="6" class="slds-var-p-around_small">
+                                            <div>
+                                                <label>SO No</label>
+                                                <c-lookup-component object-api-name="Order" icon-name="standard:product"
+                                                    onrecordselection={handleOrderSelection}
+                                                    query-fields="['SAP_Doc_no__c']" display-fields="SAP_Doc_no__c"
+                                                    return-fields="SAP_Doc_no__c">
+                                                </c-lookup-component>
+                                                <!-- <c-lookup-component object-api-name="Order" icon-name="standard:product"
+                                                    onrecordselection={handleOrderSelection}
+                                                    display-fields="SAP_Doc_no__c"
+                                                    return-fields="SAP_Doc_no__c"
+                                                    query-fields="['Name','SAP_Doc_no__c']">
+                                                </c-lookup-component>  -->
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item size="6" small-device-size="6" medium-device-size="6"
+                                            large-device-size="6" class="slds-var-p-around_small">
+                                            <div>
+                                                <!-- <lightning-record-edit-form object-api-name="Order"> -->
+                                                <label>SO Date</label>
+                                                <lightning-input field-name="EffectiveDate" variant="label-hidden"
+                                                    onchange={handleSODate} type="date"></lightning-input>
+                                                <!-- </lightning-record-edit-form> -->
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item size="6" small-device-size="6" medium-device-size="6"
+                                            large-device-size="6" class="slds-var-p-around_small">
+                                            <div>
+                                                <lightning-record-edit-form object-api-name="Order">
+                                                    <label>Executive</label>
+                                                    <lightning-input-field field-name="Sales_Executive__c"
+                                                        variant="label-hidden"
+                                                        onchange={handleSalesExecutive}></lightning-input-field>
+                                                </lightning-record-edit-form>
+
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item size="6" small-device-size="6" medium-device-size="6"
+                                            large-device-size="6" class="slds-var-p-around_small">
+                                            <div>
+                                                <label>Customer Name</label>
+                                                <c-lookup-component object-api-name="Account"
+                                                    icon-name="standard:account" label="Customer Name"
+                                                    variant="label-stacked" onrecordselection={handleCustomerSelection}
+                                                    query-fields="['SAP_Customer_Code__c','Name']"
+                                                    display-fields="SAP_Customer_Code__c"
+                                                    return-fields="SAP_Customer_Code__c" onchange={onHandleFilterChange}
+                                                    data-fieldname="materialFrieghtGroup">
+                                                </c-lookup-component>
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item size="6" small-device-size="6" medium-device-size="6"
+                                            large-device-size="6" class="slds-var-p-around_small">
+                                            <div>
+                                                <label>SKU</label>
+                                                <c-lookup-component object-api-name="Product2"
+                                                    icon-name="standard:product"
+                                                    onrecordselection={handleProductSelection} query-fields="['Name']"
+                                                    display-fields="ProductCode" return-fields="ProductCode">
+                                                </c-lookup-component>
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item size="6" small-device-size="6" medium-device-size="6"
+                                            large-device-size="6" class="slds-var-p-around_small">
+                                            <div>
+                                                <!-- <label class="frm-input-label">Ship to Party</label> -->
+                                                <c-searchable-combobox label="Ship To Party"
+                                                    options={ShipToaccountOptions} onchange={handleShipToAccountChange}>
+                                                </c-searchable-combobox>
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item size="6" small-device-size="6" medium-device-size="6"
+                                            large-device-size="6" class="slds-var-p-around_small">
+                                            <div>
+                                                <!-- <label class="frm-input-label">Region</label> -->
+                                                <c-searchable-combobox label="Region" options={REGPicklistValues}
+                                                    onchange={handleREGChange}>
+                                                </c-searchable-combobox>
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item size="6" small-device-size="6" medium-device-size="6"
+                                            large-device-size="6" class="slds-var-p-around_small">
+                                            <div>
+                                                <c-searchable-combobox label="State" options={STATEPicklistValues}
+                                                    onchange={handleSTATEChange}>
+                                                </c-searchable-combobox>
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item size="6" small-device-size="6" medium-device-size="6"
+                                            large-device-size="6" class="slds-var-p-around_small">
+                                            <div>
+                                                <!-- <label class="frm-input-label">City</label> -->
+                                                <lightning-input type="text" label="City" name="Planning_Remark__c"
+                                                    data-index={index} variant="label-stacked"
+                                                    onchange={handleCityChange} data-fieldname="city">
+                                                </lightning-input>
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item size="6" small-device-size="6" medium-device-size="6"
+                                            large-device-size="6" class="slds-var-p-around_small">
+                                            <div>
+                                                <!-- <label class="frm-input-label">Material Group 3</label> -->
+                                                <c-searchable-combobox label="Material Group 3"
+                                                    options={MaterialPicklistValues} onchange={handleMAT3Change}>
+                                                </c-searchable-combobox>
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item size="6" small-device-size="6" medium-device-size="6"
+                                            large-device-size="6" class="slds-var-p-around_small">
+                                            <div>
+                                                <!-- <label class="frm-input-label">Material Frieght Group</label> -->
+                                                <lightning-input type="text" label="Material Frieght Group"
+                                                    name="Planning_Remark__c" data-index={index} variant="label-stacked"
+                                                    onchange={onHandleFilterChange}
+                                                    data-fieldname="materialFrieghtGroup">
+                                                </lightning-input>
+                                            </div>
+                                        </lightning-layout-item>
+
+                                        <lightning-layout-item size="6" small-device-size="6" medium-device-size="6"
+                                            large-device-size="6" class="slds-var-p-around_small">
+                                            <div>
+                                                <!-- <label class="frm-input-label">Schedule Date</label> -->
+                                                <lightning-record-edit-form object-api-name="OrderItem">
+                                                    <label>Schedule Date</label>
+                                                    <lightning-input-field field-name="First_Date__c"
+                                                        variant="label-hidden"
+                                                        onchange={handleScheduleDate}></lightning-input-field>
+                                                </lightning-record-edit-form>
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item size="6" small-device-size="6" medium-device-size="6"
+                                            large-device-size="6" class="slds-var-p-around_small">
+                                            <div>
+                                                <!-- <label class="frm-input-label">Order Clearance Date</label> -->
+                                                <lightning-record-edit-form object-api-name="Order">
+                                                    <label>Order Clearance Date</label>
+                                                    <lightning-input-field field-name="Order_Clearance_Date__c"
+                                                        variant="label-hidden"
+                                                        onchange={handleClearanceDate}></lightning-input-field>
+                                                </lightning-record-edit-form>
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item size="6" small-device-size="6" medium-device-size="6"
+                                            large-device-size="6" class="slds-var-p-around_small">
+                                            <div>
+                                                <label class="frm-input-label">Inspection Order</label>
+                                                <lightning-input type="Checkbox" label="Inspection Order"
+                                                    name="Inspection_order__c" data-index={index} variant="label-hidden"
+                                                    onchange={handleInspectionChange} data-fieldname="inspectionOrder">
+                                                </lightning-input>
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item size="6" small-device-size="6" medium-device-size="6"
+                                            large-device-size="6" class="slds-var-p-around_small">
+                                            <div>
+                                                <!-- <label class="frm-input-label">Vehicle type</label> -->
+                                                <lightning-record-edit-form object-api-name="Order">
+                                                    <label>Vehicle type</label>
+                                                    <lightning-input-field field-name="Customer_Raj_Petro_Vehical__c"
+                                                        variant="label-hidden"
+                                                        onchange={handleVehicalType}></lightning-input-field>
+                                                </lightning-record-edit-form>
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item size="6" small-device-size="6" medium-device-size="6"
+                                            large-device-size="6" class="slds-var-p-around_small">
+                                            <div>
+                                                <!-- <label class="frm-input-label">NDD SKU</label> -->
+                                                <lightning-input type="text" label="NDD SKU" name="Planning_Remark__c"
+                                                    data-index={index} variant="label-stacked"
+                                                    onchange={onHandleFilterChange} data-fieldname="nddSku">
+                                                </lightning-input>
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item size="6" small-device-size="6" medium-device-size="6"
+                                            large-device-size="6" class="slds-var-p-around_small">
+                                            <div>
+                                                <lightning-record-edit-form object-api-name="OrderItem">
+                                                    <label>Cust. Exp. Delivery Date</label>
+                                                    <lightning-input-field field-name="Cust_ETA__c"
+                                                        variant="label-hidden"
+                                                        onchange={handleDelDate}></lightning-input-field>
+                                                </lightning-record-edit-form>
+                                            </div>
+                                        </lightning-layout-item>
+
+                                        <div class="filter-button" style="margin-top: 20px;">
+                                            <lightning-button class="slds-m-top_small slds-m-horizontal_xx-small"
+                                                onclick={handleClick} variant="brand" label="Reset"
+                                                type="button"></lightning-button>
+                                            <lightning-button class="slds-m-top_small slds-m-horizontal_xx-small"
+                                                onclick={searchButton} variant="brand" label="Search"
+                                                type="button"></lightning-button>
+                                            <!-- <lightning-button class="slds-button" onclick={handleClick}
+                                                variant="brand">Reset</lightning-button>
+                                            <lightning-button class="slds-button" onclick={searchButton}
+                                                variant="brand">Search</lightning-button> -->
+                                        </div>
+                                    </lightning-layout>
+                                </lightning-card>
+                            </lightning-layout-item>
+                            <section class="slds-grid_vertical slds-nowrap">
+                                <lightning-layout-item size="9" small-device-size="9" medium-device-size="9"
+                                    large-device-size="9">
+
+                                    <template if:false={noData}>
+                                        <template if:true={recordList} for:each={recordList} for:item="il"
+                                            for:index="index">
+                                            <!-- <p key={il.Id}>test</p> -->
+                                            <lightning-layout multiple-rows="true"
+                                                class="slds-line-height_reset slds-box slds-m-bottom_small" key={il.Id}
+                                                style={il.styleItem}>
+                                                <lightning-layout-item size="12" small-device-size="3"
+                                                    medium-device-size="3" large-device-size="3" padding="around-small"
+                                                    class="display">
+                                                    <label>SBU :</label>
+                                                    <span>{il.SBU_val}</span>
+                                                </lightning-layout-item>
+                                                <lightning-layout-item size="12" small-device-size="3"
+                                                    medium-device-size="3" large-device-size="3" padding="around-small"
+                                                    class="display">
+                                                    <label>SO No :</label>
+                                                    <span>{il.SAP_Doc_no__c}</span>
+                                                </lightning-layout-item>
+                                                <lightning-layout-item size="12" small-device-size="3"
+                                                    medium-device-size="3" large-device-size="3" padding="around-small"
+                                                    class="display">
+                                                    <label><u>Division :</u>
+                                                    </label>
+                                                    <span if:true={il.Division__c}>{il.Division__r.Name}</span>
+                                                    <span if:false={il.Division__c}>-</span>
+                                                </lightning-layout-item>
+                                                <lightning-layout-item size="12" small-device-size="3"
+                                                    medium-device-size="3" large-device-size="3" padding="around-small"
+                                                    class="display">
+                                                    <label>SO Date :
+                                                    </label>
+                                                    <span>{il.EffectiveDate}</span>
+                                                </lightning-layout-item>
+                                                <lightning-layout-item size="12" small-device-size="3"
+                                                    medium-device-size="3" large-device-size="3" padding="around-small"
+                                                    class="display">
+                                                    <label>SO Clearance Date :
+                                                    </label>
+                                                    <span>{il.Order_Clearance_Date__c}</span>
+                                                </lightning-layout-item>
+                                                <lightning-layout-item size="12" small-device-size="3"
+                                                    medium-device-size="3" large-device-size="3" padding="around-small"
+                                                    class="display">
+                                                    <label>Vehicle Type :
+                                                    </label>
+                                                    <span>{il.Customer_Raj_Petro_Vehical__c}</span>
+                                                </lightning-layout-item>
+                                                <lightning-layout-item size="12" small-device-size="3"
+                                                    medium-device-size="3" large-device-size="3" padding="around-small"
+                                                    class="display">
+                                                    <label>Internal Remarks :
+                                                    </label>
+                                                    <span>{il.internal_remark}</span>
+                                                </lightning-layout-item>
+                                                <!-- <lightning-layout-item size="12" small-device-size="3" medium-device-size="3"
+                                            large-device-size="3" padding="around-small" class="display">
+                                            <lightning-icon icon-name="action:edit_relationship"
+                                                alternative-text="Information" title="Information" size="x-small"
+                                                onclick={f_flag_showhide} data-index={index}>
+                                            </lightning-icon>
+                                        </lightning-layout-item> -->
+
+                                                <!-- 1 -->
+                                                <!-- <lightning-layout-item size="12" small-device-size="3" medium-device-size="3"
+                                            large-device-size="3" padding="around-small"
+                                            style="display: flex;flex-direction:column;">
+                                            <lightning-layout-item size="12" small-device-size="3"
+                                                medium-device-size="3" large-device-size="3" padding="around-small"
+                                                class="display">
+                                                <label class="frm-input-label">SBU:</label>
+                                                <span>{il.OrderNumber}</span>
+                                            </lightning-layout-item>
+                                            <lightning-layout-item size="12" small-device-size="3"
+                                                medium-device-size="3" large-device-size="3" padding="around-small"
+                                                class="display">
+                                                <label class="frm-input-label">Division :
+                                                </label>
+                                                <span>qwerty</span>
+                                            </lightning-layout-item>
+                                            <lightning-layout-item size="12" small-device-size="3"
+                                                medium-device-size="3" large-device-size="3" padding="around-small"
+                                                class="display">
+                                                <label class="frm-input-label">Dispatch Location Code :
+                                                </label>
+                                                <span>qwerty</span>
+                                            </lightning-layout-item>
+                                            <lightning-layout-item size="12" small-device-size="3"
+                                                medium-device-size="3" large-device-size="3" padding="around-small"
+                                                class="display">
+                                                <label class="frm-input-label">Dispatch Location Name :
+                                                </label>
+                                                <span>qwerty</span>
+                                            </lightning-layout-item>
+                                            <lightning-layout-item size="12" small-device-size="3"
+                                                medium-device-size="3" large-device-size="3" padding="around-small"
+                                                class="display">
+                                                <label class="frm-input-label">Customer expected Delivery Date :
+                                                </label>
+                                                <span>qwerty</span>
+                                            </lightning-layout-item>
+                                        </lightning-layout-item> -->
+                                                <!-- 2 -->
+                                                <!-- <lightning-layout-item size="12" small-device-size="3" medium-device-size="3"
+                                            large-device-size="3" padding="around-small"
+                                            style="display: flex;flex-direction:column;">
+                                            <lightning-layout-item size="12" small-device-size="3"
+                                                medium-device-size="3" large-device-size="3" padding="around-small"
+                                                class="display">
+                                                <label class="frm-input-label">Sales Order No:</label>
+                                                <span>{il.OrderNumber}</span>
+                                            </lightning-layout-item>
+                                            <lightning-layout-item size="12" small-device-size="3"
+                                                medium-device-size="3" large-device-size="3" padding="around-small"
+                                                class="display">
+                                                <label>SO Date :
+                                                </label>
+                                                <span>qwerty</span>
+                                            </lightning-layout-item>
+                                            <lightning-layout-item size="12" small-device-size="3"
+                                                medium-device-size="3" large-device-size="3" padding="around-small"
+                                                class="display">
+                                                <label>Item Sequence :
+                                                </label>
+                                                <span>qwerty</span>
+                                            </lightning-layout-item>
+                                            <lightning-layout-item size="12" small-device-size="3"
+                                                medium-device-size="3" large-device-size="3" padding="around-small"
+                                                class="display">
+                                                <label>Internal Remarks :
+                                                </label>
+                                                <span>qwerty</span>
+                                            </lightning-layout-item>
+                                        </lightning-layout-item> -->
+                                                <!-- 3 -->
+                                                <!-- <lightning-layout-item size="12" small-device-size="3" medium-device-size="3"
+                                            large-device-size="3" padding="around-small"
+                                            style="display: flex;flex-direction:column;">
+                                            <lightning-layout-item size="12" small-device-size="3"
+                                                medium-device-size="3" large-device-size="3" padding="around-small"
+                                                class="display">
+                                                <label>SKU Code:</label>
+                                                <span>{il.OrderNumber}</span>
+                                            </lightning-layout-item>
+                                            <lightning-layout-item size="12" small-device-size="3"
+                                                medium-device-size="3" large-device-size="3" padding="around-small"
+                                                class="display">
+                                                <label>SKU Name :
+                                                </label>
+                                                <span>qwerty</span>
+                                            </lightning-layout-item>
+                                            <lightning-layout-item size="12" small-device-size="3"
+                                                medium-device-size="3" large-device-size="3" padding="around-small"
+                                                class="display">
+                                                <label>UOM :
+                                                </label>
+                                                <span>qwerty</span>
+                                            </lightning-layout-item>
+                                            <lightning-layout-item size="12" small-device-size="3"
+                                                medium-device-size="3" large-device-size="3" padding="around-small"
+                                                class="display">
+                                                <label>Vehicle Type :
+                                                </label>
+                                                <span>qwerty</span>
+                                            </lightning-layout-item>
+                                        </lightning-layout-item> -->
+                                                <!-- 4 -->
+                                                <!-- <lightning-layout-item size="12" small-device-size="3" medium-device-size="3"
+                                            large-device-size="3" padding="around-small"
+                                            style="display: flex;flex-direction:column;">
+                                            <lightning-layout-item size="12" small-device-size="3"
+                                                medium-device-size="3" large-device-size="3" padding="around-small"
+                                                class="display">
+                                                <label>Schedule Quantity :
+                                                </label>
+                                                <span>qwerty</span>
+                                            </lightning-layout-item>
+                                            <lightning-layout-item size="12" small-device-size="3"
+                                                medium-device-size="3" large-device-size="3" padding="around-small"
+                                                class="display">
+                                                <label>Pending Quantity :
+                                                </label>
+                                                <span>qwerty</span>
+                                            </lightning-layout-item>
+                                            <lightning-layout-item size="12" small-device-size="3"
+                                                medium-device-size="3" large-device-size="3" padding="around-small"
+                                                class="display">
+                                                <label>Schedule Date :
+                                                </label>
+                                                <span>qwerty</span>
+                                            </lightning-layout-item>
+                                            <lightning-layout-item size="12" small-device-size="3"
+                                                medium-device-size="3" large-device-size="3" padding="around-small"
+                                                class="display">
+                                                <label>Order Clearance Date :
+                                                </label>
+                                                <span>qwerty</span>
+                                            </lightning-layout-item>
+                                        </lightning-layout-item> -->
+
+
+                                                <lightning-layout-item size="12" small-device-size="12"
+                                                    medium-device-size="12" large-device-size="12"
+                                                    padding="around-small" if:true={il.item_list} class="slds-box">
+                                                    <template for:each={il.item_list} for:item="pl" for:index="index_y">
+                                                        <lightning-layout multiple-rows="true" key={il.Id}
+                                                            class="slds-box">
+                                                            <lightning-accordion
+                                                                active-section-name="General Information"
+                                                                allow-multiple-sections-open>
+                                                                <lightning-accordion-section name="General Information"
+                                                                    label={pl.Name}>
+                                                                    <!-- label={pl.OrderNumber} -->
+                                                                    <lightning-layout multiple-rows>
+                                                                        <!-- <lightning-layout-item size="12"
+                                                                        small-device-size="12" medium-device-size="12"
+                                                                        large-device-size="12" padding="around-small"
+                                                                        class="display">
+                                                                        <label><u>SKU Code & Name :</u></label>
+                                                                        <span>{pl.Product2.Name}-{pl.Product2.ProductCode}</span>
+                                                                    </lightning-layout-item> -->
+                                                                        <lightning-layout-item size="12"
+                                                                            small-device-size="3" medium-device-size="3"
+                                                                            large-device-size="3" padding="around-small"
+                                                                            class="display">
+                                                                            <label>Dispatch Loc :</label>
+                                                                            <div if:true={pl.Plant_Code__r}>
+                                                                                {pl.Plant_Code__r.Plant_Code_Name__c}-{pl.Plant_Code__r.Name}
+                                                                            </div>
+                                                                        </lightning-layout-item>
+                                                                        <lightning-layout-item size="12"
+                                                                            small-device-size="3" medium-device-size="3"
+                                                                            large-device-size="3" padding="around-small"
+                                                                            class="display">
+                                                                            <label>Cust ETA :</label>
+                                                                            <div>{pl.Cust_ETA__c}</div>
+                                                                        </lightning-layout-item>
+                                                                        <lightning-layout-item size="12"
+                                                                            small-device-size="3" medium-device-size="3"
+                                                                            large-device-size="3" padding="around-small"
+                                                                            class="display">
+                                                                            <label>UOM :</label>
+                                                                            <div if:true={pl.Sales_UOM__c}>
+                                                                                {pl.Sales_UOM__r.Name}</div>
+                                                                        </lightning-layout-item>
+                                                                        <lightning-layout-item size="12"
+                                                                            small-device-size="3" medium-device-size="3"
+                                                                            large-device-size="3" padding="around-small"
+                                                                            class="display">
+                                                                            <label>Item Seq :</label>
+                                                                            <div>{pl.SAP_Line_No__c}</div>
+                                                                        </lightning-layout-item>
+                                                                        <lightning-layout-item size="12"
+                                                                            small-device-size="3" medium-device-size="3"
+                                                                            large-device-size="3" padding="around-small"
+                                                                            class="display">
+                                                                            <label>Sch. Qty. :</label>
+                                                                            <div>{pl.Quantity}</div>
+                                                                        </lightning-layout-item>
+                                                                        <lightning-layout-item size="12"
+                                                                            small-device-size="3" medium-device-size="3"
+                                                                            large-device-size="3" padding="around-small"
+                                                                            class="display">
+                                                                            <label>Sch. Date :</label>
+                                                                            <div>{pl.First_Date__c}</div>
+                                                                        </lightning-layout-item>
+                                                                        <lightning-layout-item size="12"
+                                                                            small-device-size="3" medium-device-size="3"
+                                                                            large-device-size="3" padding="around-small"
+                                                                            class="display">
+                                                                            <label>Pend. Qty. :</label>
+                                                                            <div>0</div>
+                                                                        </lightning-layout-item>
+                                                                        <lightning-layout-item size="12"
+                                                                            small-device-size="3" medium-device-size="3"
+                                                                            large-device-size="3" padding="around-small"
+                                                                            class="display">
+                                                                        </lightning-layout-item>
+                                                                        <!-- <lightning-layout-item size="12" small-device-size="3"
+                                                        medium-device-size="3" large-device-size="3">
+                                                    
+                                                        <lightning-input variant="label-stacked" label="Description"
+                                                            value={pl.Product2.Name}></lightning-input>
+                                                    </lightning-layout-item> -->
+                                                                        <lightning-layout-item size="12"
+                                                                            small-device-size="2" medium-device-size="2"
+                                                                            large-device-size="2"
+                                                                            padding="around-small">
+                                                                            <label><b>Dispatch Plan Date</b>
+                                                                            </label>
+                                                                            <lightning-input type="date"
+                                                                                label="Dispatch Plan Date by Planning"
+                                                                                name="Planning_Ready_by_Date__c"
+                                                                                onchange={handleCustomControlChange}
+                                                                                data-id={pl.Id} data-index={index}
+                                                                                variant="label-hidden"
+                                                                                data-yindex={index_y}
+                                                                                value={pl.Planning_Ready_by_Date__c}>
+                                                                            </lightning-input>
+                                                                        </lightning-layout-item>
+                                                                        <lightning-layout-item size="12"
+                                                                            small-device-size="4" medium-device-size="4"
+                                                                            large-device-size="4"
+                                                                            padding="around-small">
+                                                                            <label><b>Planning Dis. Remarks</b>
+                                                                            </label>
+                                                                            <lightning-input type="text"
+                                                                                name="Planning_Dispatch_Remark__c"
+                                                                                label="Planning Dispatch Day plan Remarks"
+                                                                                onchange={handleCustomControlChange}
+                                                                                data-id={pl.Id} data-index={index}
+                                                                                variant="label-hidden"
+                                                                                value={pl.Planning_Dispatch_Remark__c}
+                                                                                data-yindex={index_y}>
+                                                                            </lightning-input>
+                                                                            <!-- <lightning-combobox name="status"
+                                                                            value={pl.Planning_Delay_Reason__c}
+                                                                            placeholder="--None--"
+                                                                            options={delayreasonOption}
+                                                                            onchange={handleChange} data-index={index}
+                                                                            variant='label-hidden'
+                                                                            data-yindex={index_y}>
+                                                                        </lightning-combobox> -->
+                                                                        </lightning-layout-item>
+                                                                        <lightning-layout-item size="12"
+                                                                            small-device-size="2" medium-device-size="2"
+                                                                            large-device-size="2"
+                                                                            padding="around-small">
+                                                                            <!-- <label>Planning RM Confirm
+                                                                            </label> -->
+                                                                            <!-- <template if:true={delayreasonOption}>
+                                                                            <lightning-combobox name="status"
+                                                                                label="Planning RM Confirmation"
+                                                                                value={pl.Planning_Delay_Reason__c}
+                                                                                placeholder="--None--"
+                                                                                options={delayreasonOption}
+                                                                                onchange={handleChange}
+                                                                                data-index={index}
+                                                                                variant='label-hidden'
+                                                                                data-yindex={index_y}>
+                                                                            </lightning-combobox>
+                                                                        </template> -->
+                                                                            <lightning-record-edit-form
+                                                                                object-api-name="OrderItem"
+                                                                                record-id={pl.Id}>
+                                                                                <label><b>Planning RM
+                                                                                        Confirm</b></label>
+                                                                                <lightning-input-field
+                                                                                    field-name="Planning_RM_Confirmation__c"
+                                                                                    data-fieldname="Planning_RM_Confirmation__c"
+                                                                                    variant="label-hidden"
+                                                                                    onchange={handleCustomControlChange}
+                                                                                    data-id={pl.Id} data-index={index}
+                                                                                    data-yindex={index_y}></lightning-input-field>
+                                                                            </lightning-record-edit-form>
+                                                                        </lightning-layout-item>
+                                                                        <lightning-layout-item size="12"
+                                                                            small-device-size="4" medium-device-size="4"
+                                                                            large-device-size="4"
+                                                                            padding="around-small">
+                                                                            <label><b>Planning RM Remarks</b></label>
+                                                                            <!-- <lightning-input type="text"
+                                                                            name="Logistics_Remark__c"
+                                                                            label="Planning RM confirmation Remarks"
+                                                                            onchange={handleCustomControlChange}
+                                                                            data-id={pl.Id} data-index={index}
+                                                                            variant="label-hidden"
+                                                                            value={pl.Logistics_Remark__c}
+                                                                            data-yindex={index_y}>
+                                                                        </lightning-input> -->
+                                                                            <lightning-input type="text"
+                                                                                name="Planning_Remark__c"
+                                                                                onchange={handleCustomControlChange}
+                                                                                data-id={pl.Id} data-index={index}
+                                                                                variant="label-hidden"
+                                                                                value={pl.Planning_Remark__c}
+                                                                                data-yindex={index_y}>
+                                                                            </lightning-input>
+                                                                        </lightning-layout-item>
+
+                                                                        <lightning-layout-item size="12"
+                                                                            small-device-size="2" medium-device-size="2"
+                                                                            large-device-size="2"
+                                                                            padding="around-small">
+                                                                            <label><b>Logistics Vessel Date</b></label>
+                                                                            <!-- <lightning-input type="date"
+                                                                            label="Logistics Vessel Cuttoff Date"
+                                                                            name="Planning_Ready_by_Date__c"
+                                                                            onchange={handleCustomControlChange}
+                                                                            data-id={pl.Id} data-index={index}
+                                                                            variant="label-hidden" data-yindex={index_y}
+                                                                            value={pl.Planning_Ready_by_Date__c}>
+                                                                        </lightning-input> -->
+                                                                            <!--  -->
+                                                                            <lightning-input type="date"
+                                                                                name="Logistics_Vehicle_Placement_Date__c"
+                                                                                onchange={handleCustomControlChange}
+                                                                                data-id={pl.Id} data-index={index}
+                                                                                variant="label-hidden"
+                                                                                data-yindex={index_y}
+                                                                                value={pl.Logistics_Vehicle_Placement_Date__c}>
+                                                                            </lightning-input>
+                                                                            <!--  -->
+                                                                        </lightning-layout-item>
+                                                                        <lightning-layout-item size="12"
+                                                                            small-device-size="4" medium-device-size="4"
+                                                                            large-device-size="4"
+                                                                            padding="around-small">
+                                                                            <label><b>Logistics Remarks</b></label>
+                                                                            <lightning-input type="text"
+                                                                                name="Logistics_Remark__c"
+                                                                                label="Logistics Remarks"
+                                                                                onchange={handleCustomControlChange}
+                                                                                data-id={pl.Id} data-index={index}
+                                                                                variant="label-hidden"
+                                                                                value={pl.Logistics_Remark__c}
+                                                                                data-yindex={index_y}>
+                                                                            </lightning-input>
+                                                                        </lightning-layout-item>
+                                                                    </lightning-layout>
+                                                                </lightning-accordion-section>
+                                                            </lightning-accordion>
+                                                        </lightning-layout>
+                                                    </template>
+                                                </lightning-layout-item>
+
+                                            </lightning-layout>
+                                        </template>
+                                    </template>
+
+                                    <lightning-layout if:false={noData} multiple-rows>
+                                        <lightning-layout-item size="12" small-device-size="12" medium-device-size="12"
+                                            large-device-size="12" padding="around-small" style="text-align: center">
+                                            <lightning-button class="slds-m-top_small slds-m-horizontal_xx-small"
+                                                onclick={saveline} variant="brand" label="Save"
+                                                type="button"></lightning-button>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+
+                                    <template if:true={noData}>
+                                        <lightning-layout class="slds-var-p-vertical_xx-large">
+                                            <lightning-layout-item size="3"
+                                                class="slds-var-p-vertical_xx-large"></lightning-layout-item>
+                                            <lightning-layout-item size="6" class="slds-var-p-vertical_xx-large">
+                                                <img src="/img/chatter/OpenRoad.svg"
+                                                    class="slds-illustration__svg slds-var-p-around_large" />
+                                            </lightning-layout-item>
+                                            <lightning-layout-item size="3"
+                                                class="slds-var-p-vertical_xx-large"></lightning-layout-item>
+                                        </lightning-layout>
+                                    </template>
+
+                                    <c-common-pagination if:false={noData} all-filtered-clients={allFilteredClients}
+                                        all-clients={allClients} total-records={totalRecords}
+                                        onpaginationevent={handlePaginationEvent}></c-common-pagination>
+
+                                </lightning-layout-item>
+
+                            </section>
+                        </lightning-layout>
+                    </lightning-layout-item>
+                </lightning-layout>
+            </div>
+        </template>
+
+
+
+        <c-dialog-ok title='Success' message='Updated Successfully' original-message='test message' confirm-label='Ok'
+            name="ModalOk" visible={isDialogVisible} onclosemodalclick={f_dok_save}>
+        </c-dialog-ok>
+    </div>
+</template>

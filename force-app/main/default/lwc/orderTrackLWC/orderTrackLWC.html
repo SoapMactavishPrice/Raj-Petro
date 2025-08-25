@@ -1,0 +1,114 @@
+<template>
+
+    <template if:true={showSpinner}>
+        <lightning-spinner variant="brand" size="medium"></lightning-spinner>
+    </template>
+
+    <lightning-card>
+
+        <table class="slds-table slds-table_bordered">
+            <thead>
+                <tr class="slds-line-height_reset">
+                    <!-- <th scope="col">Name</th> -->
+                    <th scope="col">Order Number</th>
+                    <th scope="col">Order Product</th>
+                    <!-- <th scope="col">Created By</th> -->
+                    <th scope="col">Invoice Number</th>
+                    <th scope="col">Quantity</th>
+                    <th scope="col" style="width: 125px"></th>
+                </tr>
+            </thead>
+            <tbody>
+                <template for:each={invoiceData} for:item="inv">
+                    <tr class="slds-hint-parent" key={inv.id}>
+                        <!-- <th scope="row">{inv.invoiceName}</th> -->
+                        <th scope="row">{inv.orderNumber}</th>
+                        <th scope="row">{inv.orderProduct}</th>
+                        <!-- <th scope="row">{inv.createdByName}</th> -->
+                        <th scope="row">{inv.invoiceNumber}</th>
+                        <th scope="row">{inv.quantity}</th>
+                        <th scope="row" class="slds-text-align_center">
+                            <lightning-button lwc:if={inv.trackingURL} variant="brand" label="Track" data-id={inv.id} data-invoice={inv.invoiceNumber}
+                                onclick={handleRowAction}></lightning-button>
+                            <lightning-button lwc:elseif={inv.trackingId} variant="brand-outline" label="Track" data-id={inv.id}
+                                data-invoice={inv.invoiceNumber} onclick={handleRowAction}></lightning-button>
+                            <lightning-button lwc:else variant="neutral" label="Track" data-id={inv.id} onclick={handleRowAction}
+                                data-invoice={inv.invoiceNumber}></lightning-button>
+                        </th>
+                    </tr>
+                </template>
+            </tbody>
+        </table>
+
+    </lightning-card>
+
+
+    <template if:true={showTrackingModal}>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+        <div class="sidebar common-notification-modal-slide-animation slds-split-view_container slds-is-open open-panel">
+            <div class="close-button-wrapper">
+                <lightning-icon icon-name="utility:close" alternative-text="Close" variant="inverse" onclick={handleModalClose}>
+                    <label>Close</label>
+                </lightning-icon>
+            </div>
+            <iframe src={trackingURL} frameborder="0"></iframe>
+        </div>
+    </template>
+
+
+    <template if:true={showInvoiceModal}>
+        <div class="custom-modal">
+            <section role="dialog" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+
+                    <header class="slds-modal__header">
+                        <span class="slds-modal__close">
+                            <lightning-icon icon-name="utility:close" variant="inverse" alternative-text="close" onclick={handleModalClose}></lightning-icon>
+                        </span>
+                        <h2 class="slds-text-heading_medium slds-hyphenate">Invoice Record</h2>
+                        <p class="slds-var-m-top_x-small">
+                            Invoice record doesn't have the Container / BL Number, please update and track.
+                        </p>
+                    </header>
+
+                    <div class="slds-modal__content slds-var-p-around_medium slds-is-relative">
+                        <template if:true={showInvoiceRecordSpinner}>
+                            <lightning-spinner variant="brand"></lightning-spinner>
+                        </template>
+
+                        <lightning-record-edit-form object-api-name="Invoice__c" record-id={invoiceId} onload={handleInvoiceUpdateLoad}
+                            onsuccess={handleInvoiceUpdateSuccess}>
+                            <lightning-layout multiple-rows>
+                                <lightning-layout-item size="6" small-device-size="12" medium-device-size="6" large-device-size="6">
+                                    <lightning-output-field field-name="Invoice_No__c"></lightning-output-field>
+                                </lightning-layout-item>
+                                <lightning-layout-item size="6" small-device-size="12" medium-device-size="6" large-device-size="6">
+                                    <lightning-output-field field-name="Order__c"></lightning-output-field>
+                                </lightning-layout-item>
+                                <lightning-layout-item size="6" small-device-size="12" medium-device-size="6" large-device-size="6">
+                                    <lightning-output-field field-name="Item_Master__c"></lightning-output-field>
+                                </lightning-layout-item>
+                                <lightning-layout-item size="6" small-device-size="12" medium-device-size="6" large-device-size="6">
+                                    <lightning-input-field field-name="Tracking_Id__c" required></lightning-input-field>
+                                </lightning-layout-item>
+                            </lightning-layout>
+
+                            <div class="slds-var-m-top_medium slds-text-align_center">
+                                <lightning-button variant="neutral" label="Cancel" class="slds-var-p-horizontal_small"
+                                    onclick={handleModalClose}></lightning-button>
+                                <lightning-button variant="brand" type="submit" label="Save" class="slds-var-p-horizontal_small"></lightning-button>
+                            </div>
+                        </lightning-record-edit-form>
+                    </div>
+
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </div>
+    </template>
+
+    <!-- <template if:true={trackDetails}>
+
+    </template> -->
+
+</template>

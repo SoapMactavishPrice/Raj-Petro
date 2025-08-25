@@ -1,0 +1,297 @@
+<template>
+    <div if:true={showSpinner} class=" exampleHolder">
+        <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+    </div>
+
+        <lightning-card title="">
+          
+
+            <lightning-layout multiple-rows>
+              <!--Top Header-->
+              <lightning-layout-item size="12" small-device-size="4" medium-device-size="3" large-device-size="2"
+                padding="around-small" hidden>
+                <lightning-combobox name="Sales Organisation" label="Sales Organisation" value={salesOrgValue} required="true"
+                  placeholder="Select Sales Organisation" options={salesOrgOptions} onchange={handleSalesOrgChange}>
+                </lightning-combobox>
+              </lightning-layout-item>
+                <lightning-layout-item size="12" small-device-size="4" medium-device-size="3" large-device-size="2"
+                padding="around-small">
+                <lightning-combobox name="Distribution Channel" label="Distribution Channel" value={distriChanValue}
+                  required="true" placeholder="Select Distribution Channel" options={distriChanOptions}
+                  onchange={handleDistriChanChange}>
+                </lightning-combobox>
+              </lightning-layout-item>
+              
+              
+           <lightning-layout-item size="12" small-device-size="4" medium-device-size="3" large-device-size="2"
+                padding="around-small">
+                <lightning-combobox name="Division" label="Division" value={divisionValue} required="true"
+                  placeholder="Select Division" options={divisionOptions} onchange={handleDivisionChange}>
+                </lightning-combobox>
+              </lightning-layout-item>
+            
+             <lightning-layout-item size="12" small-device-size="4" medium-device-size="3" large-device-size="2"
+                padding="around-small">
+                <lightning-combobox name="Dispatch" label="Dispatch Location" value={dispatchValue} required="true"
+                  placeholder="Select Dispatch" options={dispatchOptions} onchange={handleDispatchDoChange}>
+                </lightning-combobox>
+              </lightning-layout-item>
+              <lightning-layout-item size="12" small-device-size="4" medium-device-size="3" large-device-size="2"
+                          padding="around-small">
+                          <lightning-combobox name="Region" label="Region" value={salesDistrict} required="true"
+                          placeholder="Select Region" options={optionsSalesDistrict} onchange={handleRegion}>
+                        </lightning-combobox>
+            </lightning-layout-item>
+              <lightning-layout-item size="12" small-device-size="4" medium-device-size="3" large-device-size="2"
+              padding="around-small">
+              <lightning-combobox name="Account" label="Account" value={accountValue} required="true"
+                placeholder="Select Account" options={accountOptions} onchange={handleAccountChange}>
+              </lightning-combobox>
+            </lightning-layout-item>
+            
+        
+            </lightning-layout>
+        </lightning-card>
+            
+
+
+        <!--Added new Accordian code start Section1-->
+        <lightning-card title="" if:true={showRemainingFieldsFlag}>
+
+        <lightning-accordion active-section-name="General Information" allow-multiple-sections-open>
+          <lightning-record-edit-form object-api-name="Order" record-id={recordId} onsuccess={handleSuccess}
+          onerror={handleError} onsubmit={handleSubmit}>
+          <lightning-accordion-section name="General Information" label="General Information">
+            <lightning-layout multiple-rows>
+            <lightning-layout-item size="12" small-device-size="4" medium-device-size="3" large-device-size="3"
+                  padding="around-small">
+                  <label>Document Type <span style="color: red">*</span></label>
+                  <lightning-input-field field-name="Enquiry_Document_Type__c" variant="label-hidden" disabled=true>
+                  </lightning-input-field>
+                </lightning-layout-item>
+                <lightning-layout-item size="12" small-device-size="12" medium-device-size="12" large-device-size=""
+                hidden>
+                <div class="slds-var-m-left_small slds-var-m-top_small">
+                  <label>Account</label>
+                  <lightning-input-field field-name="AccountId" value={accountValue} variant="label-hidden">
+                  </lightning-input-field>
+                </div>
+              </lightning-layout-item>
+                <lightning-layout-item size="12" small-device-size="4" medium-device-size="3" large-device-size="3"
+                  padding="around-small">
+                  <label>Sales Group<span style="color: red">*</span></label>
+                  <lightning-input-field field-name="Sales_Group__c" variant="label-hidden" value={salesGroup} ></lightning-input-field>
+                </lightning-layout-item>
+                <lightning-layout-item size="12" small-device-size="4" medium-device-size="3" large-device-size="3"
+                  padding="around-small" >
+                  <label>Order Type<span style="color: red">*</span></label>
+                  <lightning-input-field field-name="Order_Type__c" variant="label-hidden" value={orderType} disabled=true></lightning-input-field>
+                </lightning-layout-item>
+                <lightning-layout-item size="12" small-device-size="4" medium-device-size="3" large-device-size="3"
+                  padding="around-small" hidden>
+                  <label>Order Type<span style="color: red">*</span></label>
+                  <lightning-input-field field-name="Description" variant="label-hidden" value={description}></lightning-input-field>
+                </lightning-layout-item>
+                <lightning-layout-item size="12" small-device-size="4" medium-device-size="3" large-device-size="3"
+                  padding="around-small">
+                  <label>Sales Office <span style="color: red">*</span></label>
+                  <lightning-input-field field-name="Sales_office__c" variant="label-hidden" value={salesOffice}></lightning-input-field>
+                </lightning-layout-item>
+                 <lightning-layout-item size="12" small-device-size="4" medium-device-size="3" large-device-size="3"
+                  padding="around-small">
+                  <label>Order Reason <span style="color: red">*</span></label>
+                  <lightning-input-field field-name="Order_Reason__c" variant="label-hidden"></lightning-input-field>
+                </lightning-layout-item>
+                <lightning-layout-item size="12" small-device-size="4" medium-device-size="3" large-device-size="3"
+                  padding="around-small" hidden>
+                  <label>Contact Name<span style="color: red">*</span></label>
+                  <lightning-input-field field-name="Contact_Name__c" value={ContactId} variant="label-hidden">
+                  </lightning-input-field>
+                </lightning-layout-item>
+                <lightning-layout-item size="12" small-device-size="4" medium-device-size="3" large-device-size="3"
+                  padding="around-small" if:true={isContact} >
+                  <label>Contact Name</label>
+                  <c-lookup-component object-api-name="Contact" icon-name="standard:product"
+                    onrecordselection={handleContactSelection} query-fields="['Name']" filter={contactfilterResult}
+                    default-record-id={ContactId}>
+                  </c-lookup-component>
+                </lightning-layout-item>
+                <lightning-layout-item size="12" small-device-size="4" medium-device-size="3" large-device-size="3"
+                  padding="around-small" hidden>
+                  <label>Price Book<span style="color: red">*</span></label>
+                  <lightning-input-field field-name="Pricebook2Id" value={defaultPriceBookId} variant="label-hidden">
+                  </lightning-input-field>
+                </lightning-layout-item>
+                <lightning-layout-item size="12" small-device-size="4" medium-device-size="3" large-device-size="3"
+                  padding="around-small">
+                  <label>PO No. <span style="color: red">*</span></label>
+                  <lightning-input-field field-name="PoNumber" variant="label-hidden" data-id="PoNumber" onchange={handlePONum}></lightning-input-field>
+                 <div class="slds-form-element slds-has-error" if:true={errorData.Error_PoNumber__c}>
+                    <div class="slds-form-element__help">{errorData.Error_PoNumber__c}</div>
+                  </div>
+                </lightning-layout-item>
+                <lightning-layout-item size="12" small-device-size="4" medium-device-size="3" large-device-size="3"
+                padding="around-small">
+                <label>PO Date<span style="color: red">*</span></label>
+                <lightning-input-field field-name="PoDate" variant="label-hidden" class="date-input" data-id="PoDate"
+                  onchange={validatePODateInput} ></lightning-input-field>
+                 <div class="slds-form-element slds-has-error" if:true={dateValidationErrorMsg}>
+                  <!-- <div class="slds-form-element__help">{errorData.Error_PO_Date__c}</div> -->
+                  <div class="slds-form-element__help">{dateValidationErrorMsg}</div>
+                </div>
+              </lightning-layout-item>
+              <lightning-layout-item size="12" small-device-size="4" medium-device-size="3" large-device-size="3"
+                  padding="around-small">
+                  <label>Required Delivery Date <span style="color: red">*</span></label>
+                  <lightning-input-field field-name="Reqd_Del_Date__c" variant="label-hidden" class="date-input"
+                    onchange={validateDateInput} data-id="Reqd_Del_Date__c"></lightning-input-field>
+                  <div class="slds-form-element slds-has-error" if:true={errorData.Error_Reqd_Del_Date__c}>
+                    <div class="slds-form-element__help">{errorData.Error_Reqd_Del_Date__c}</div>
+                  </div>
+                </lightning-layout-item>
+              <lightning-layout-item size="12" small-device-size="12" medium-device-size="12" large-device-size="6"
+                hidden>
+                <div class="slds-var-m-left_small slds-var-m-top_small">
+                  <label>Sales_Organisation__c</label>
+                  <lightning-input-field field-name="Sales_Organisation__c" value={salesOrgValue}
+                    variant="label-hidden">
+                  </lightning-input-field>
+                </div>
+              </lightning-layout-item>
+              <lightning-layout-item size="12" small-device-size="12" medium-device-size="12" large-device-size="6"
+                hidden>
+                <div class="slds-var-m-left_small slds-var-m-top_small">
+                  <label>Sales_District__c</label>
+                  <lightning-input-field field-name="Sales_District__c" value={salesDistrict}
+                    variant="label-hidden">
+                  </lightning-input-field>
+                </div>
+              </lightning-layout-item>
+              <lightning-layout-item size="12" small-device-size="12" medium-device-size="12" large-device-size="6"
+                hidden>
+                <div class="slds-var-m-left_small slds-var-m-top_small">
+                  <label>BillingCountry</label>
+                  <lightning-input-field field-name="BillingCountryCode" value="IN"
+                    variant="label-hidden">
+                  </lightning-input-field>
+                  <lightning-input-field field-name="ShippingCountryCode" value="IN"
+                    variant="label-hidden">
+                  </lightning-input-field>
+                </div>
+              </lightning-layout-item>
+
+              <lightning-layout-item size="12" small-device-size="12" medium-device-size="12" large-device-size="6"
+                hidden>
+                <div class="slds-var-m-left_small slds-var-m-top_small">
+                  <label>Distribution_Channel__c</label>
+                  <lightning-input-field field-name="Distribution_Channel__c" value={distriChanValue}
+                    variant="label-hidden">
+                  </lightning-input-field>
+                </div>
+              </lightning-layout-item>
+              <lightning-layout-item size="12" small-device-size="12" medium-device-size="12" large-device-size="6"
+                hidden>
+                <div class="slds-var-m-left_small slds-var-m-top_small">
+                  <label>Plant code </label>
+                  <lightning-input-field field-name="Plant_Code__c" value={dispatchValue}
+                    variant="label-hidden">
+                  </lightning-input-field>
+                </div>
+              </lightning-layout-item>
+
+              <lightning-layout-item size="12" small-device-size="12" medium-device-size="12" large-device-size="6"
+                hidden>
+                <div class="slds-var-m-left_small slds-var-m-top_small">
+                  <label>Division__c</label>
+                  <lightning-input-field field-name="Division__c" value={divisionValue} variant="label-hidden">
+                  </lightning-input-field>
+                </div>
+              </lightning-layout-item>
+              
+              </lightning-layout>
+          </lightning-accordion-section>
+           <!--Order Information-->
+          <lightning-accordion-section name="Order Information" label="Order Information">
+            <lightning-layout multiple-rows>
+              <lightning-layout-item size="12" small-device-size="4" medium-device-size="3" large-device-size="3"
+              padding="around-small">
+              <label>Inco Terms <span style="color: red">*</span></label>
+              <lightning-input-field field-name="Inco_Terms__c" variant="label-hidden" value={incoTerms}>
+              </lightning-input-field>
+            </lightning-layout-item>
+            <lightning-layout-item size="12" small-device-size="4" medium-device-size="3" large-device-size="3"
+            padding="around-small">
+            <label>Inco Remark<span style="color: red">*</span></label>
+            <lightning-input-field field-name="Inco_Remark__c" variant="label-hidden" value={incoRemarks} required>
+            </lightning-input-field>
+          </lightning-layout-item>
+          <lightning-layout-item size="12" small-device-size="4" medium-device-size="3" large-device-size="3"
+          padding="around-small"  hidden>
+          <label>Order Currency<span style="color: red">*</span></label>
+          <lightning-input-field field-name="CurrencyIsoCode"  variant="label-hidden">
+          </lightning-input-field>
+        </lightning-layout-item>
+        <lightning-layout-item size="12" small-device-size="4" medium-device-size="3" large-device-size="3"
+        padding="around-small">
+        <label>Exchange Rate<span style="color: red">*</span></label>
+        <lightning-input-field field-name="Exchange_Rate__c" value={exchangeRate} variant="label-hidden" disabled="">
+        </lightning-input-field>
+      </lightning-layout-item>
+      <lightning-layout-item size="12" small-device-size="4" medium-device-size="3" large-device-size="3"
+      padding="around-small">
+      <label>Payment Terms<span style="color: red">*</span></label>
+      <lightning-input-field field-name="Payment_Terms__c" variant="label-hidden" value={termsofPayment}>
+      </lightning-input-field>
+    </lightning-layout-item>
+              <lightning-layout-item size="12" small-device-size="4" medium-device-size="3" large-device-size="3"
+                  padding="around-small">
+                  <label>Material Freight Group</label>
+                  <lightning-input-field field-name="Material_Freight_Group__c" variant="label-hidden">
+                  </lightning-input-field>
+                </lightning-layout-item>
+              <lightning-layout-item size="12" small-device-size="4" medium-device-size="3" large-device-size="3"
+                padding="around-small">
+                <label>Country <span style="color: red">*</span></label>
+                <lightning-input-field field-name="Country__c" variant="label-hidden" value={incountry} disabled="">
+                </lightning-input-field>
+              </lightning-layout-item>
+              <!-- <lightning-layout-item size="12" small-device-size="4" medium-device-size="3" large-device-size="2"
+                          padding="around-small">
+                          <lightning-combobox name="State" label="State" value={stateaccount} required="true"
+                           options={optionsstate} onchange={handlestate}>
+                        </lightning-combobox>
+            </lightning-layout-item> -->
+            <lightning-layout-item size="12" small-device-size="4" medium-device-size="3" large-device-size="3"
+                  padding="around-small">
+                  <label>State</label>
+                  <!-- <c-lookup-component object-api-name="State" icon-name="standard:product"
+                    onrecordselection={handlestateSelection} query-fields="['Name']" filter={statefilterResult}
+                    default-record-id={billToPartyId}>
+                  </c-lookup-component> -->
+                   <lightning-input-field field-name="BillingStateCode"
+                    variant="label-hidden" value={stateValue}>
+                  </lightning-input-field> 
+                </lightning-layout-item>
+              <lightning-layout-item size="12" small-device-size="4" medium-device-size="3" large-device-size="3"
+                padding="around-small">
+                <label>Status <span style="color: red">*</span></label>
+                <lightning-input-field field-name="Status" variant="label-hidden" value="New">
+                </lightning-input-field>
+              </lightning-layout-item>
+              
+            </lightning-layout>
+          </lightning-accordion-section>
+          <div class="slds-var-m-left_small slds-var-m-right_small slds-var-m-top_small slds-align_absolute-center">
+            <lightning-button variant="brand" type="submit" name="save" label={buttonLabel}
+              style="padding-right: 10px;" disabled={getDisable} onclick={handlecheck}>
+            </lightning-button>
+            <lightning-button label="Cancel" slot="actions" onclick={cancel_navigateToRecordPage}>
+            </lightning-button>
+          </div>
+        </lightning-record-edit-form>
+        </lightning-accordion>
+           
+        <!--Added new Accordian code end-->
+      </lightning-card>
+    
+</template>

@@ -1,0 +1,2 @@
+<apex:page standardcontroller="Order_Checklist__c" extensions="OrderUnChecklistController" recordsetvar="relatedObject" action="{!Save}">
+</apex:page>

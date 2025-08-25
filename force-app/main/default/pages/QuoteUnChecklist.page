@@ -1,0 +1,2 @@
+<apex:page standardcontroller="Quote_Checklist__c" extensions="QuoteUnChecklistController" recordsetvar="relatedObject" action="{!Save}">
+</apex:page>

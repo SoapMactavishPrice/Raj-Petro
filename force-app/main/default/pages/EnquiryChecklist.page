@@ -1,0 +1,2 @@
+<apex:page standardcontroller="Enquiry_Checklist__c" extensions="EnquiryChecklistController" recordsetvar="relatedObject" action="{!Save}">
+</apex:page>

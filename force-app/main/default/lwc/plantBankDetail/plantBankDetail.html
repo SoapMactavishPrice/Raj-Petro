@@ -1,0 +1,18 @@
+<template>
+    <lightning-layout multiple-rows if:true={lazyLoad} style="margin-left:15px">
+        <lightning-layout-item size="6" small-device-size="3" medium-device-size="6" large-device-size="6" >
+            <label>Plant Bank Detail</label>
+            <c-lookup-component object-api-name="Bank_Information__c" icon-name="standard:product"
+            onrecordselection={handlePlantSelection} query-fields="['Name','Bank_A_C_No__c']"
+            display-fields="Bank_A_C_No__c"  max-results='20' filter=" Bank_Detail_Type__c='Plant Detail'"
+            default-record-id={plantCode}>
+            </c-lookup-component>
+        </lightning-layout-item>
+        <lightning-layout-item size="1"  small-device-size="1" medium-device-size="1" large-device-size="1">
+        </lightning-layout-item>
+        <lightning-layout-item if:true={AccNumber} size="5"  small-device-size="5" medium-device-size="5" large-device-size="5">
+            <label>Account Number</label>
+           <lightning-input type="text" variant="label-hidden" name="name" label="label" value={AccNumber} disabled></lightning-input>
+        </lightning-layout-item>
+    </lightning-layout>
+</template>

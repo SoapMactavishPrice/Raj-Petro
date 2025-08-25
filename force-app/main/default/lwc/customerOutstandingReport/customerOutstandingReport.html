@@ -1,0 +1,177 @@
+<template>
+
+    <template if:true={showSpinner}>
+        <lightning-spinner variant="brand"></lightning-spinner>
+    </template>
+
+    <div class="modal-container" style="width:100%;">
+        <div class="slds-modal__content slds-var-p-around_medium slds-modal__container" id="modal-content-id-1"
+            style="width:100% !important; max-width: 1400px !important;">
+
+            <div style="width: 100% !important ; max-width: 1400px !important;">
+
+                <!-- <lightning-layout horizontal-align="center">
+                    <lightning-layout-item size="4">
+                        <lightning-input type="date" name="fromDate" value={fromDate} onchange={handleChange} variant="label-inline"
+                            label="From Date"></lightning-input>
+                    </lightning-layout-item>
+                    <lightning-layout-item size="4">
+                        <lightning-input type="date" name="toDate" value={toDate} onchange={handleChange} variant="label-inline"
+                            label="To Date"></lightning-input>
+                    </lightning-layout-item>
+                    <lightning-layout-item size="4" class="slds-text-align_center">
+                        <lightning-button variant="brand" label="Get Outstanding Report" onclick={getOutstandingReport}></lightning-button>
+                    </lightning-layout-item>
+                </lightning-layout> -->
+
+
+                <template if:true={data}>
+                    <table class="slds-table slds-table_bordered slds-table_fixed-layout slds-table_resizable-cols"
+                        style="border:2px solid #e5e5e5;border-radius: 10px; border-bottom:2px solid gray;">
+                        <!-- EDIT 19-03 -->
+                        <thead>
+                            <tr class="slds-line-height_reset">
+                                <th scope="col">
+                                    <div class="slds-truncate" title="COMPANY CODE">COMPANY CODE</div>
+                                </th>
+                                <!-- <th scope="col">
+                                        <div class="slds-truncate" title="CUSTOMER">CUSTOMER</div>
+                                    </th> -->
+                                <!-- <th scope="col">
+                                        <div class="slds-truncate" title="CUSTOMER NAME">CUSTOMER NAME</div>
+                                    </th> -->
+                                <th scope="col">
+                                    <div class="slds-truncate" title="DOCUMENT TYPE">DOCUMENT TYPE</div>
+                                </th>
+                                <th scope="col">
+                                    <div class="slds-truncate" title="DOCUMENT NO">DOCUMENT NO</div>
+                                </th>
+                                <th scope="col">
+                                    <div class="slds-truncate" title="BILL NO">BILL NO</div>
+                                </th>
+                                <th scope="col">
+                                    <div class="slds-truncate" title="BASELINE DATE">BASELINE DATE</div>
+                                </th>
+                                <th scope="col">
+                                    <div class="slds-truncate" title="NET AMT INR">NET AMT INR
+                                    </div>
+                                </th>
+                                <th scope="col">
+                                    <div class="slds-truncate" title="NO OF DAYS">NO OF DAYS
+                                    </div>
+                                </th>
+                                <th scope="col">
+                                    <div class="slds-truncate" title="DUE DATE">DUE DATE</div>
+                                </th>
+                                <th scope="col">
+                                    <div class="slds-truncate" title="ARREARS">ARREARS</div>
+                                </th>
+                                <th scope="col">
+                                    <div class="slds-truncate" title="PROFIT CENTER">PROFIT_CENTER</div>
+                                </th>
+                                <th scope="col">
+                                    <div class="slds-truncate" title="TOTAL ITEM DUE">TOTAL ITEM DUE</div>
+                                </th>
+                                <th scope="col">
+                                    <div class="slds-truncate" title="TOTAL ITEM NOTDUE">TOTAL ITEM NOT DUEs</div>
+                                </th>
+                                <th scope="col">
+                                    <div class="slds-truncate" title="TOTAL OPEN ITEM">TOTAL OPEN ITEMs</div>
+                                </th>
+                                <th scope="col">
+                                    <div class="slds-truncate" title="TOTAL">TOTAL</div>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template if:true={data.length}>
+                                <template for:each={data} for:item="il" for:index="index">
+                                    <tr class="slds-line-height_reset" key={il.Id}>
+                                        <td class="col-width" onclick={f_flag_showhide} data-index={index}>
+                                            <div style="display: flex;">
+                                                <div class="slds-truncate col-width-li" title={il.COMPANYCODE}>
+                                                    <b>{il.COMPANYCODE}</b>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="slds-truncate" title={il.DOCUMENT_TYPE} if:true={il.DOCUMENT_TYPE}>
+                                                {il.DOCUMENT_TYPE}</div>
+                                        </td>
+                                        <td>
+                                            <div if:true={il.DOCUMENT_NO}>{il.DOCUMENT_NO}</div>
+                                        </td>
+                                        <td>
+                                            <div if:true={il.BILLNO}>{il.BILLNO}</div>
+                                        </td>
+                                        <td>
+                                            <div if:true={il.BASELINE_DATE}>{il.BASELINE_DATE}
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div if:true={il.NETAMT_INR}>{il.NETAMT_INR}</div>
+                                        </td>
+                                        <td>
+                                            <div if:true={il.NOOF_DAYS}>{il.NOOF_DAYS}</div>
+                                        </td>
+                                        <td>
+                                            <div if:true={il.DUE_DATE}>{il.DUE_DATE}</div>
+                                        </td>
+                                        <td>
+                                            <div if:true={il.ARREARS}>{il.ARREARS}</div>
+                                        </td>
+                                        <td>
+                                            <div if:true={il.PROFIT_CENTER}>{il.PROFIT_CENTER}</div>
+                                        </td>
+
+                                        <td>
+                                            <div if:true={il.TOTALITEM_DUE}>{il.TOTALITEM_DUE}</div>
+                                        </td>
+                                        <td>
+                                            <div if:true={il.TOTALITEM_NOTDUE}>{il.TOTALITEM_NOTDUE}</div>
+                                        </td>
+                                        <td>
+                                            <div if:true={il.TOTALOPEN_ITEM}>{il.TOTALOPEN_ITEM}</div>
+                                        </td>
+                                        <td>
+                                            <div if:true={il.TOTAL}>{il.TOTAL}</div>
+                                        </td>
+                                    </tr>
+                                </template>
+                            </template>
+
+                            <template if:false={data.length}>
+                                <tr>
+                                    <td colspan="14">
+                                        <lightning-layout class="slds-var-p-vertical_xx-large">
+                                            <lightning-layout-item size="3" class="slds-var-p-vertical_xx-large"></lightning-layout-item>
+                                            <lightning-layout-item size="6" class="slds-var-p-vertical_xx-large">
+                                                <img src="/img/chatter/OpenRoad.svg" class="slds-illustration__svg slds-var-p-around_large" />
+                                            </lightning-layout-item>
+                                            <lightning-layout-item size="3" class="slds-var-p-vertical_xx-large"></lightning-layout-item>
+                                        </lightning-layout>
+                                    </td>
+                                </tr>
+                            </template>
+
+                        </tbody>
+                        <!-- EDIT 19-03 -->
+
+                    </table>
+                </template>
+
+                <template if:false={data}>
+                    <lightning-layout class="slds-var-p-vertical_xx-large">
+                        <lightning-layout-item size="3" class="slds-var-p-vertical_xx-large"></lightning-layout-item>
+                        <lightning-layout-item size="6" class="slds-var-p-vertical_xx-large">
+                            <img src="/img/chatter/OpenRoad.svg" class="slds-illustration__svg slds-var-p-around_large" />
+                        </lightning-layout-item>
+                        <lightning-layout-item size="3" class="slds-var-p-vertical_xx-large"></lightning-layout-item>
+                    </lightning-layout>
+                </template>
+
+            </div>
+        </div>
+    </div>
+
+</template>

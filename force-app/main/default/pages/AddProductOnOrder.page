@@ -1,0 +1,268 @@
+<apex:page controller="AddProductOnOrder">
+    <head>
+        <apex:slds />
+        <style>
+            .slds-truncate{
+            white-space: initial !important;
+            }
+        </style>
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.0/jquery.min.js"></script>
+        <script type="text/javascript">
+            function stopEnterKey(evt) {
+            var evt = (evt) ? evt : ((event) ? event : null);
+            var node = (evt.target) ? evt.target : ((evt.srcElement) ? evt.srcElement : null);
+            if ((evt.keyCode == 13) && (node.type == "text")) { 
+                Search();
+                return false; 
+            }else if ((evt.keyCode == 13) && (node.type == "checkbox")) {
+                event.preventDefault();
+            }
+        }
+        
+        document.onkeypress = stopEnterKey;
+        
+        function getdisc(pid,uom,qty)
+        {
+            
+            //alert('in discount function uom'+uom);
+            //alert('in discount function qty'+qty);
+            getdiscount(pid,uom,qty);  
+        }
+        function checkdis(data)
+        {
+            alert(data);
+        }
+        
+        </script>
+    </head>  
+    
+    <article class="slds-card s1FixedTop forceHighlightsStencilDesktop">
+        <apex:pagemessages />
+        <!-- <div style="display: {!IF(oppty.Tax_Code__c!=null, 'block', 'none')}">-->
+        
+        <apex:form >
+            
+            
+            <apex:pageBlock id="p" rendered="{!showList}">
+                <apex:actionFunction action="{!Search}" name="Search" rerender="p"/>
+                <!--<apex:actionFunction action="{!selectAll}" name="selectAll" rerender="p"/>-->
+                
+                Search Product: 
+                <apex:selectList value="{!Related}" multiselect="false" size="1" style="width:150px;margin-left:5px;margin-right:5px;" styleClass="slds-input">
+                    <apex:selectOption itemLabel="All" itemValue="All"/>
+                    <apex:selectOptions value="{!options}"/> 
+                    
+                    <!-- <apex:selectOption itemLabel="All" itemValue="All"/>
+<apex:selectOptions value="{!options}"/>
+<apex:selectOptions value="{!valueMap}"/>-->
+                </apex:selectList>
+                <apex:commandButton action="{!cancel}" value="cancel" style="float:right;" styleClass="slds-button slds-button_neutral"></apex:commandButton>
+                <apex:commandButton action="{!AddRec}" value="Add" style="float:right;margin-right:5px;" styleClass="slds-button slds-button_brand"></apex:commandButton> 
+                
+                <apex:inputText value="{!SearchText}" label="Search" style="width:300px;margin-left:5px;" styleClass="slds-input"></apex:inputText>
+                <apex:commandButton action="{!Search}" id="s" value="Search" reRender="p,Selected" status="SearchRequesting" style="margin-left:5px;" styleClass="slds-button slds-button_neutral"></apex:commandButton>
+                <apex:actionStatus id="SearchRequesting" startText="Searching..." />     
+                
+                <br/>
+                <br/>
+                
+                <div>
+                    
+                    <table Style="width: 100%;border-collapse: collapse;" id="plist" class="slds-table slds-table_bordered">
+                        <tr Style="padding:5px 2px;border:1px solid black;text-align:center;border-collapse: collapse;" class="slds-hint-parent">
+                            <th Style="border:1px solid black;text-align:center;width:50px;background-color:#0d97c8">
+                                <!--<apex:inputCheckbox value="{!SelectAll}" id="chk" onchange="selectAll()"></apex:inputCheckbox>-->
+                            </th>
+                            <th Style="background-color:#0d97c8;border:1px solid black;text-align:center;color:white " class="slds-truncate slds-text-title_caps">Item Code</th>
+                          <!--   <th Style="background-color:#0d97c8;border:1px solid black;text-align:center;width:300px;color:white " class="slds-truncate slds-text-title_caps">Item Name</th>  -->
+                            <th Style="background-color:#0d97c8;border:1px solid black;text-align:center;color:white " class="slds-truncate slds-text-title_caps">Item Description</th>
+                          <!--  <th Style="background-color:#0d97c8;border:1px solid black;text-align:center;color:white " class="slds-truncate slds-text-title_caps">Display Name</th>  -->
+                            <th Style="background-color:#0d97c8;border:1px solid black;text-align:center;color:white " class="slds-truncate slds-text-title_caps">Material Group 1</th>
+                          <!--  <th Style="background-color:#0d97c8;border:1px solid black;text-align:center;color:white " class="slds-truncate slds-text-title_caps">Item Type</th> -->
+                            <th Style="background-color:#0d97c8;border:1px solid black;text-align:center;color:white " class="slds-truncate slds-text-title_caps">Item Group</th>
+                            <th Style="background-color:#0d97c8;border:1px solid black;text-align:center;color:white " class="slds-truncate slds-text-title_caps">Base UOM</th>
+                          <!--  <th Style="background-color:#0d97c8;border:1px solid black;text-align:center;color:white " class="slds-truncate slds-text-title_caps">Sales UOM</th> -->
+                        </tr>
+                        
+                        <apex:repeat value="{!wrapList}" var="p">
+                            
+                            <tr Style="padding:5px 2px;border:1px solid black;text-align:center;border-collapse: collapse;" class="slds-hint-parent">
+                                <td Style="border:1px solid black;text-align:center;"> 
+                                    <apex:inputCheckbox value="{!p.isChecked}" id="chkid"></apex:inputCheckbox>
+                                </td>
+                                <td Style="border:1px solid black;text-align:center;" class="slds-truncate">{!p.pro.Product2.Code__c}</td>
+                               <!-- <td Style="border:1px solid black;text-align:center;" class="slds-truncate" role="gridcell">{!p.pro.Product2.name}</td> -->
+                                <td Style="border:1px solid black;text-align:center;" class="slds-truncate">{!p.pro.product2.Description}</td> 
+                               <!-- <td Style="border:1px solid black;text-align:center;" class="slds-truncate">{!p.pro.product2.Display_Name__c}</td> -->
+                                <td Style="border:1px solid black;text-align:center;" class="slds-truncate">{!p.pro.product2.Material_Group_1__c}</td>
+                               <!-- <td Style="border:1px solid black;text-align:center;" class="slds-truncate">{!p.pro.product2.Item_Type__c}</td> -->
+                                <td Style="border:1px solid black;text-align:center;" class="slds-truncate">{!p.pro.Product2.Item_Group__r.name}</td>
+                                <td Style="border:1px solid black;text-align:center;" class="slds-truncate">{!p.pro.product2.Base_UOM__r.name}</td>
+                               <!-- <td Style="border:1px solid black;text-align:center;" class="slds-truncate">{!p.pro.product2.Sales_UOM__r.name}</td> -->
+                                
+                                
+                            </tr> 
+                        </apex:repeat>
+                        
+                    </table>
+                    <apex:pageBlockButtons location="Bottom">
+                        
+                        <apex:commandButton value="Next Page" action="{!nextPage}" style="Float:right;margin-top:10px;" disabled="{!isLast}" styleClass="slds-button slds-button_neutral"> </apex:commandButton>
+                        <apex:commandButton value="Previous" action="{!prePage}" style="Float:right;margin-top:10px;" disabled="{!isFirst}" styleClass="slds-button slds-button_neutral"> </apex:commandButton>
+                        
+                        <div Style="Float:right;margin-top:16px;margin-right:3px;">
+                            Page &nbsp;
+                            <apex:outPutText value="{!pageNo}"></apex:outPutText>
+                            Out of &nbsp;
+                            <apex:outPutText value="{!totalPages}"></apex:outPutText>
+                        </div>
+                    </apex:pageBlockButtons>
+                </div>
+                
+                
+            </apex:pageBlock>
+        </apex:form>
+        <apex:form id="form1">
+            <apex:actionFunction name="getdiscount" action="{!getdisc}" rerender="form1" status="myStatus">
+                <apex:param name="pid" assignTo="{!pid}" value=""/>
+                <apex:param name="uom" assignTo="{!uom}" value=""/>
+                <apex:param name="qty" assignTo="{!qty}" value=""/>
+            </apex:actionFunction>
+            <!--    <apex:actionStatus id="myStatus" startText="Checking For Applicable Discount..." style="text-color:green;" /> -->
+            <apex:pageBlock id="Selected" rendered="{!showForm}">
+                <div>
+                    
+                    <table Style="width: 100%;border-collapse: collapse;" class="slds-table slds-table_bordered">
+                      <tr Style="padding:5px 2px;border:1px solid black;text-align:center;border-collapse: collapse;" class="slds-hint-parent">
+                          <!--    <th Style="background-color:#0d97c8;border:1px solid black;text-align:center;width:130px;color:white" class="slds-truncate slds-text-title_caps">Item Code</th> -->
+                            <th Style="background-color:#0d97c8;border:1px solid black;text-align:center;width:140px;color:white" class="slds-truncate slds-text-title_caps">Item Name</th>
+                            <!--  <th Style="background-color:#0d97c8;border:1px solid black;text-align:center;width:100px;color:white" class="slds-truncate slds-text-title_caps">Item Group</th> -->
+                            <th Style="background-color:#0d97c8;border:1px solid black;text-align:center;width:80px;color:white" class="slds-truncate slds-text-title_caps">MATERIAL GROUP 1</th>
+                            <th Style="background-color:#0d97c8;border:1px solid black;text-align:center;width:140px;color:white" class="slds-truncate slds-text-title_caps">Item Category</th>
+                            <th Style="background-color:#0d97c8;border:1px solid black;text-align:center;width:140px;color:white" class="slds-truncate slds-text-title_caps">Container type</th>
+                            <th Style="background-color:#0d97c8;border:1px solid black;text-align:center;width:140px;color:white" class="slds-truncate slds-text-title_caps">Pallet</th>
+                            <th Style="background-color:#0d97c8;border:1px solid black;text-align:center;width:140px;color:white" class="slds-truncate slds-text-title_caps">No of Drum loaded per FCL</th>
+                            <th Style="background-color:#0d97c8;border:1px solid black;text-align:center;width:120px;color:white" class="slds-truncate slds-text-title_caps">UOM</th>
+                            <th Style="background-color:#0d97c8;border:1px solid black;text-align:center;width:140px;color:white" class="slds-truncate slds-text-title_caps">Plant Code</th>
+                            <th Style="background-color:#0d97c8;border:1px solid black;text-align:center;width:100px;color:white" class="slds-truncate slds-text-title_caps">Quantity</th>
+                            <th Style="background-color:#0d97c8;border:1px solid black;text-align:center;width:120px;color:white" class="slds-truncate slds-text-title_caps">Unit Price</th>
+                            <!-- <th Style="background-color:#0d97c8;border:1px solid black;text-align:center;width:120px;color:white" class="slds-truncate slds-text-title_caps">First Date</th> -->
+                            <th Style="background-color:#0d97c8;border:1px solid black;text-align:center;width:60px;color:white" class="slds-truncate slds-text-title_caps">Schedule Date</th>
+                            <th Style="background-color:#0d97c8;border:1px solid black;text-align:center;width:60px;color:white" class="slds-truncate slds-text-title_caps">Cust ETA Date</th>
+                          <!--  <th Style="background-color:#0d97c8;border:1px solid black;text-align:center;width:120px;color:white" class="slds-truncate slds-text-title_caps">HSN Code</th> -->
+                            <th Style="background-color:#0d97c8;border:1px solid black;text-align:center;width:120px;color:white" class="slds-truncate slds-text-title_caps">Action</th>
+                            <!-- <th Style="background-color:#0d97c8;border:1px solid black;text-align:center;width:120px;color:white" class="slds-truncate slds-text-title_caps">Discount</th>
+<th Style="background-color:#0d97c8;border:1px solid black;text-align:center;width:120px;color:white" class="slds-truncate slds-text-title_caps">Tax Code</th> 
+<th Style="background-color:#0d97c8;border:1px solid black;text-align:center;width:120px;color:white" class="slds-truncate slds-text-title_caps">Total Price</th>  -->
+                        </tr>
+                        <apex:variable value="{!0}" var="cnt" />
+                        <apex:repeat value="{!opList}" var="b">
+                            <tr Style="padding:5px 2px;border:1px solid black;text-align:center;border-collapse: collapse;" class="slds-hint-parent">
+                                
+                              <!--  <td Style="border:1px solid black;text-align:center;" class="slds-truncate"> 
+                                    <apex:outputfield value="{!b.op.Item_Code_Temp__c}"> </apex:outputfield>
+                                </td> -->
+                                <td Style="border:1px solid black;text-align:center;" class="slds-truncate">
+                                    <apex:outputfield value="{!b.op.Item_Name_Temp__c}"> </apex:outputfield>
+                                </td>
+                                
+                                <!-- <td Style="border:1px solid black;text-align:center;" class="slds-truncate">
+<apex:outputfield value="{!b.op.Item_Group_Temp__c}" > </apex:outputfield>
+</td> -->
+                                
+                                <td Style="border:1px solid black;text-align:center;" class="slds-truncate">
+                                    <apex:outputfield value="{!b.op.Material_Group_1_Temp__c}" > </apex:outputfield>
+                                </td>
+                                
+                                <td Style="border:1px solid black;text-align:center;" class="slds-truncate">
+                                    <apex:outputfield value="{!b.op.Item_Category__c}" styleClass="slds-input"> </apex:outputfield>
+                                </td>
+                                
+                                <!--    <td Style="border:1px solid black;text-align:center;" class="slds-truncate" multiselect="false" >
+<apex:inputfield styleClass="slds-input" onchange="getdisc('{!b.op.Product_Temp__c}',this.value,'{!b.op.Quantity}');" value="{!b.op.Item_Category__c}" > </apex:inputfield>
+</td>  -->
+                                
+                                <!--  <td Style="border:1px solid black;text-align:center;" class="slds-truncate">
+<apex:selectList value="{!b.op.Item_Category__c}" multiselect="false" styleClass="slds-input" onchange="getdisc('{!b.op.Product_Temp__c}',this.value,'{!b.op.Quantity}');"> 
+<apex:selectOptions value="{!b.op.Item_Category__c}"/> 
+</apex:selectList>
+</td> -->                       <td Style="border:1px solid black;text-align:center;" class="slds-truncate"> 
+                                    <apex:inputfield value="{!b.op.Container_type__c}" styleClass="slds-input"> </apex:inputfield>
+                                </td>
+                                    <td Style="border:1px solid black;text-align:center;" class="slds-truncate"> 
+                                    <apex:inputfield value="{!b.op.Pallet__c}" styleClass="slds-input"> </apex:inputfield>
+                                </td>
+
+                                <td Style="border:1px solid black;text-align:center;" class="slds-truncate"> 
+                                    <apex:inputfield value="{!b.op.No_of_drums_Text__c}" styleClass="slds-input"> </apex:inputfield>
+                                </td>
+                                
+                                <td Style="border:1px solid black;text-align:center;" class="slds-truncate"> 
+                                    <apex:selectList value="{!b.op.Sales_UOM__c}" multiselect="false" size="1" styleClass="slds-input" onchange="getdisc('{!b.op.Product_Temp__c}',this.value,'{!b.op.Quantity}');">
+                                        <apex:selectOptions value="{!b.vMap}"/> 
+                                    </apex:selectList>
+                                </td>
+                                
+                                <!--   <td Style="border:1px solid black;text-align:center;" class="slds-truncate">
+<apex:inputfield value="{!b.op.Plant_Code__c}"  style="width: 78%;margin-left:0px;line-height: 26px;"> </apex:inputfield>
+</td> -->
+                                
+                                <td Style="border:1px solid black;text-align:center;" class="slds-truncate"> 
+                                    <apex:selectList value="{!b.op.Plant_Code__c}" multiselect="false" size="1" styleClass="slds-input" onchange="getdisc('{!b.op.Product_Temp__c}',this.value,'{!b.op.Quantity}');">
+                                        <!--  <apex:selectOptions value="{!saplist}"></apex:selectOptions> -->
+                                        <apex:selectOptions value="{!pcodelist}"></apex:selectOptions>
+                                    </apex:selectList>
+                                </td>
+                                
+                                <td Style="border:1px solid black;text-align:center;" class="slds-truncate"> 
+                                    <apex:inputfield value="{!b.op.Quantity}" styleClass="slds-input" onchange="getdisc('{!b.op.Product_Temp__c}','{!b.op.Sales_UOM__c}',this.value);"> </apex:inputfield> <!--'{!b.op.Product_Temp__c}','{!b.op.Sales_UOM__c}','{!b.op.Quantity}'-->
+                                </td>
+                                <td Style="border:1px solid black;text-align:center;" class="slds-truncate"> 
+                                    <apex:inputfield value="{!b.op.UnitPrice}" styleClass="slds-input"> </apex:inputfield>
+                                </td>
+                                <td Style="border:1px solid black;text-align:center;" class="slds-truncate">
+                                    <apex:inputfield value="{!b.op.First_Date__c}" styleClass="slds-input" html-placeholder="DD/MM/YYYY"> </apex:inputfield>
+                                </td>
+                                <td Style="border:1px solid black;text-align:center;" class="slds-truncate">
+                                    <apex:inputfield value="{!b.op.Cust_ETA__c}" styleClass="slds-input" html-placeholder="DD/MM/YYYY"> </apex:inputfield>
+                                </td>
+                              <!--  <td Style="border:1px solid black;text-align:center;" class="slds-truncate">
+                                    <apex:outputfield value="{!b.op.Item_HSN_Code__c}" styleClass="slds-input"> </apex:outputfield>
+                                </td> -->
+                                <td Style="border:1px solid black;text-align:center;" class="slds-truncate">
+                                    <apex:commandLink value="Copy" action="{!copyRow}" reRender="form1" style="color:#61afe8;">
+                                        <apex:param name="index" value="{!cnt}" assignTo="{!index}"/>
+                                    </apex:commandLink>
+                                </td>
+                                <td Style="border:1px solid black;text-align:center;" class="slds-truncate">
+                                    <apex:commandLink value="Delete" action="{!deleteRow}" reRender="form1" style="color:#61afe8;">
+                                        <apex:param name="index" value="{!cnt}" assignTo="{!index}"/>
+                                    </apex:commandLink>
+                                </td>
+                                <apex:variable var="cnt" value="{!cnt+1}" />
+                                <!-- <td Style="border:1px solid black;text-align:center;" class="slds-truncate">
+<apex:inputfield value="{!b.op.Discount}" styleClass="slds-input"> </apex:inputfield>
+</td>
+<td Style="border:1px solid black;text-align:center;" class="slds-truncate">
+<apex:inputfield value="{!b.op.Tax_Code__c}"  style="width: 78%;margin-left:0px;line-height: 26px;"> </apex:inputfield>
+</td>
+<td Style="border:1px solid black;text-align:center;" class="slds-truncate">
+<apex:inputfield value="{!b.op.TotalPrice}" styleClass="slds-input"> </apex:inputfield>{!b.op.UnitPrice*b.op.Quantity}
+</td> -->
+                            </tr>
+                            
+                        </apex:repeat>
+                        
+                    </table>
+                    <apex:pageBlockButtons location="Bottom">
+                        <apex:commandButton value="Cancel" action="{!cancel}" style="Float:right;margin-top:10px;" styleClass="slds-button slds-button_neutral" immediate="true"> </apex:commandButton>
+                        <apex:commandButton value="Save" action="{!saveRec}" style="Float:right;margin-right:5px;margin-top:10px;" styleClass="slds-button slds-button_brand"> </apex:commandButton>
+                    </apex:pageBlockButtons>
+                    
+                </div>
+            </apex:pageBlock>
+        </apex:form>
+        <!--</div> -->
+        
+    </article>
+</apex:page>

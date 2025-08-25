@@ -1,0 +1,453 @@
+<template>
+
+    <template if:true={isButtonVisible}>
+        <lightning-layout horizontal-align="center" multiple-rows>
+            <lightning-layout-item flexibility="auto" class="slds-var-p-around_small">
+                <lightning-button variant="brand" label="View Credit Limit" title="View Credit Limit" data-action="viewCreditLimit" onclick={handleClick}
+                    class="slds-var-m-horizontal_x-small"></lightning-button>
+            </lightning-layout-item>
+            <lightning-layout-item flexibility="auto" class="slds-var-p-around_small">
+                <lightning-button variant="brand" label="Customer Outstanding Report" title="Customer Outstanding Report"
+                    data-action="customerOutstandingReport" onclick={handleClick} class="slds-var-m-horizontal_x-small"></lightning-button>
+            </lightning-layout-item>
+            <!-- <lightning-layout-item flexibility="auto" class="slds-var-p-around_small">
+                <lightning-button variant="brand" label="Credit Control" title="Credit Control" data-action="creditControl" onclick={handleClick}
+                    class="slds-var-m-horizontal_x-small"></lightning-button>
+            </lightning-layout-item> -->
+            <!-- <lightning-layout-item flexibility="auto" class="slds-var-p-around_small">
+                <lightning-button variant="brand" label="Reports Customer Ageing" title="Reports Customer Ageing" data-action="reportsCustomerAgeing"
+                    onclick={handleClick} class="slds-var-m-horizontal_x-small"></lightning-button>
+            </lightning-layout-item> -->
+        </lightning-layout>
+    </template>
+
+
+    <template if:true={isCreditLimitModalVisible}>
+        <section role="dialog" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <span class="slds-modal__close">
+                        <lightning-icon icon-name="utility:close" variant="inverse" alternative-text="close" onclick={handleClose}></lightning-icon>
+                    </span>
+                    <h2 class="slds-text-heading_medium slds-hyphenate">Credit Limit Report</h2>
+                </header>
+
+                <div class="slds-modal__content slds-var-p-around_medium">
+                    <!-- <lightning-datatable
+                        key-field="id"
+                        data={data}
+                        hide-checkbox-column="false"
+                        columns={columns}>
+                </lightning-datatable> -->
+                    <table style="border:2px solid #e5e5e5;border-radius: 10px; border-bottom:2px solid gray;">
+                        <template for:each={data} for:item="il">
+                            <tr key={acc}>
+                                <th scope="col" style="border-style: none;text-align:center;padding: 5px 0px;">
+                                    <div class="slds-truncate" title="Customer Code">Customer Name :</div>
+                                </th>
+                                <td style="border-style: none;padding-right:0px;">
+                                    <div class="slds-truncate" title={il.CUSTOMER_NAME}>
+                                        {il.CUSTOMER_NAME}
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr key={acc}>
+                                <th scope="col" style="border-style: none;text-align:center;padding: 5px 0px;">
+                                    <div class="slds-truncate" title="Customer Code">Customer No :</div>
+                                </th>
+                                <td style="border-style: none;padding-right:0px;">
+                                    <div class="slds-truncate" title={il.CUSTOMER}>
+                                        {il.CUSTOMER}
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr key={acc}>
+                                <th scope="col" style="border-style: none;text-align:center;padding: 5px 0px;">
+                                    <div class="slds-truncate" title="Customer Code">Total Receivables :</div>
+                                </th>
+                                <td style="border-style: none;padding-right:0px;">
+                                    <div class="slds-truncate" title={il.TOTAL_RECEIVABLES}>
+                                        <lightning-formatted-number value={il.TOTAL_RECEIVABLES}></lightning-formatted-number>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr key={acc}>
+                                <th scope="col" style="border-style: none;text-align:center;padding: 5px 0px;">
+                                    <div class="slds-truncate" title="Customer Code">Sales Value :</div>
+                                </th>
+                                <td style="border-style: none;padding-right:0px;">
+                                    <div class="slds-truncate" title={il.SALES_VALUE}>
+                                        <lightning-formatted-number value={il.SALES_VALUE}></lightning-formatted-number>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr key={acc}>
+                                <th scope="col" style="border-style: none;text-align:center;padding: 5px 0px;">
+                                    <div class="slds-truncate" title="Customer Code">Credit Limit :</div>
+                                </th>
+                                <td style="border-style: none;padding-right:0px;">
+                                    <div class="slds-truncate" title={il.CREDIT_LIMIT}>
+                                        <lightning-formatted-number value={il.CREDIT_LIMIT}></lightning-formatted-number>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr key={acc}>
+                                <th scope="col" style="border-style: none;text-align:center;padding: 5px 0px;">
+                                    <div class="slds-truncate" title="Customer Code">Credit Limit Used :</div>
+                                </th>
+                                <td style="border-style: none;padding-right:0px;">
+                                    <div class="slds-truncate" title={il.CREDIT_LIMIT_USED}>
+                                        <lightning-formatted-number value={il.CREDIT_LIMIT_USED}></lightning-formatted-number>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr key={acc}>
+                                <th scope="col" style="border-style: none;text-align:center;padding: 5px 0px;">
+                                    <div class="slds-truncate" title="Customer Code">Credit Exposure :</div>
+                                </th>
+                                <td style="border-style: none;padding-right:0px;">
+                                    <div class="slds-truncate" title={il.CREDIT_EXPOSURE}>
+                                        <lightning-formatted-number value={il.CREDIT_EXPOSURE}></lightning-formatted-number>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr key={acc}>
+                                <th scope="col" style="border-style: none;text-align:center;padding: 5px 0px;">
+                                    <div class="slds-truncate" title="Customer Code">Credit Control Area :</div>
+                                </th>
+                                <td style="border-style: none;padding-right:0px;">
+                                    <div class="slds-truncate" title={il.CREDIT_CONTROL_AREA}>
+                                        <lightning-formatted-number value={il.CREDIT_CONTROL_AREA}></lightning-formatted-number>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr key={acc}>
+                                <th scope="col" style="border-style: none;text-align:center;padding: 5px 0px;">
+                                    <div class="slds-truncate" title="Customer Code">City :</div>
+                                </th>
+                                <td style="border-style: none;padding-right:0px;">
+                                    <div class="slds-truncate" title={il.CITY}>
+                                        {il.CITY}
+                                    </div>
+                                </td>
+                            </tr>
+                        </template>
+                    </table>
+                </div>
+
+                <footer class="slds-modal__footer">
+                    <button class="slds-button slds-button_neutral" onclick={handleClose}>Cancel</button>
+                </footer>
+
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+
+    </template>
+
+
+    <template if:true={isCustomerOutstandingReportModalVisible}>
+
+        <div class="custom-modal">
+            <section role="dialog" class="slds-modal slds-fade-in-open slds-modal_medium">
+                <div class="slds-modal__container">
+
+                    <header class="slds-modal__header">
+                        <span class="slds-modal__close">
+                            <lightning-icon icon-name="utility:close" variant="inverse" alternative-text="close" onclick={handleClose}></lightning-icon>
+                        </span>
+                        <h2 class="slds-text-heading_medium slds-hyphenate">Customer Outstanding Report
+                            <template if:true={customerName}> of {customerName}</template>
+                        </h2>
+                    </header>
+
+                    <!-- <c-customer-outstanding-report record-id={orderRecord.AccountId}></c-customer-outstanding-report> -->
+
+                    <div class="slds-modal__content slds-var-p-around_medium">
+                        <template if:true={showSpinner}>
+                            <lightning-spinner variant="brand"></lightning-spinner>
+                        </template>
+
+                        <!--
+                        <lightning-layout horizontal-align="space">
+                            <lightning-layout-item size="4">
+                                <lightning-input type="date" name="fromDate" value={fromDate} onchange={handleChange} variant="label-inline"
+                                    label="From Date"></lightning-input>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="4">
+                                <lightning-input type="date" name="toDate" value={toDate} onchange={handleChange} variant="label-inline"
+                                    label="To Date"></lightning-input>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="4" class="slds-text-align_center">
+                                <lightning-button variant="brand" label="Get Outstanding Report" onclick={getOutstandingReport}></lightning-button>
+                            </lightning-layout-item>
+                        </lightning-layout>
+                        -->
+
+                        <template if:true={data}>
+                            <table class="slds-table slds-table_bordered slds-table_fixed-layout slds-table_resizable-cols">
+                                <thead>
+                                    <tr class="slds-line-height_reset">
+                                        <th scope="col"><div class="slds-truncate" title="DOCUMENT TYPE">DOC TYPE</div></th>
+                                        <th scope="col"><div class="slds-truncate" title="DOCUMENT NO">DOC NO</div></th>
+                                        <th scope="col"><div class="slds-truncate" title="BILL NO">BILL NO</div></th>
+                                        <th scope="col"><div class="slds-truncate" title="BASELINE DATE">BASELINE DATE</div></th>
+                                        <th scope="col"><div class="slds-truncate" title="NET AMT INR">NET AMT INR</div></th>
+                                        <th scope="col"><div class="slds-truncate" title="NO OF DAYS">NO OF DAYS</div></th>
+                                        <th scope="col"><div class="slds-truncate" title="DUE DATE">DUE DATE</div></th>
+                                        <th scope="col"><div class="slds-truncate" title="ARREARS">ARREARS</div></th>
+                                        <th scope="col"><div class="slds-truncate" title="PROFIT CENTER">PROFIT CENTER</div></th>
+                                        <th scope="col"><div class="slds-truncate" title="TOTAL ITEM DUE">TOTAL ITEM DUE</div></th>
+                                        <th scope="col"><div class="slds-truncate" title="TOTAL ITEM NOT DUE">TOTAL ITEM NOT DUE</div></th>
+                                        <th scope="col"><div class="slds-truncate" title="TOTAL OPEN ITEM">TOTAL OPEN ITEM</div></th>
+                                        <th scope="col"><div class="slds-truncate" title="TOTAL">TOTAL</div></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <template if:true={data.length}>
+                                        <template for:each={data} for:item="il" for:index="index">
+                                            <tr class="slds-line-height_reset" key={il.Id}>
+                                                <td data-label="DOC TYPE">
+                                                    <div class="slds-truncate" title={il.DOCUMENT_TYPE} if:true={il.DOCUMENT_TYPE}>
+                                                        {il.DOCUMENT_TYPE}
+                                                    </div>
+                                                </td>
+                                                <td data-label="DOC NO">
+                                                    <div if:true={il.DOCUMENT_NO}>{il.DOCUMENT_NO}</div>
+                                                </td>
+                                                <td data-label="BILL NO">
+                                                    <div if:true={il.BILLNO}>{il.BILLNO}</div>
+                                                </td>
+                                                <td data-label="BASELINE DATE">
+                                                    <div if:true={il.BASELINE_DATE}>{il.BASELINE_DATE}</div>
+                                                </td>
+                                                <td data-label="NET AMT INR">
+                                                    <div if:true={il.NETAMT_INR}>
+                                                        <lightning-formatted-number value={il.NETAMT_INR}></lightning-formatted-number>
+                                                    </div>
+                                                </td>
+                                                <td data-label="NO OF DAYS">
+                                                    <div if:true={il.NOOF_DAYS}>{il.NOOF_DAYS}</div>
+                                                </td>
+                                                <td data-label="DUE DATE">
+                                                    <div if:true={il.DUE_DATE}>{il.DUE_DATE}</div>
+                                                </td>
+                                                <td data-label="ARREARS">
+                                                    <div if:true={il.ARREARS}>{il.ARREARS}</div>
+                                                </td>
+                                                <td data-label="PROFIT CENTER">
+                                                    <div if:true={il.PROFIT_CENTER}>{il.PROFIT_CENTER}</div>
+                                                </td>
+                                                <td data-label="TOTAL ITEM DUE">
+                                                    <div if:true={il.TOTALITEM_DUE}>
+                                                        <lightning-formatted-number value={il.TOTALITEM_DUE}></lightning-formatted-number>
+                                                    </div>
+                                                </td>
+                                                <td data-label="TOTAL ITEM NOT DUE">
+                                                    <div if:true={il.TOTALITEM_NOTDUE}>
+                                                        <lightning-formatted-number value={il.TOTALITEM_NOTDUE}></lightning-formatted-number>
+                                                    </div>
+                                                </td>
+                                                <td data-label="TOTAL OPEN ITEM">
+                                                    <div if:true={il.TOTALOPEN_ITEM}>
+                                                        <lightning-formatted-number value={il.TOTALOPEN_ITEM}></lightning-formatted-number>
+                                                    </div>
+                                                </td>
+                                                <td data-label="TOTAL">
+                                                    <div if:true={il.TOTAL}>
+                                                        <lightning-formatted-number value={il.TOTAL}></lightning-formatted-number>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </template>
+                                    </template>
+                                </tbody>
+                            </table>
+                        </template>
+                        
+
+                        <template if:false={data}>
+                            <lightning-layout class="slds-var-p-vertical_xx-large">
+                                <lightning-layout-item size="3" class="slds-var-p-vertical_xx-large"></lightning-layout-item>
+                                <lightning-layout-item size="6" class="slds-var-p-vertical_xx-large">
+                                    <img src="/img/chatter/OpenRoad.svg" class="slds-illustration__svg slds-var-p-around_large" />
+                                </lightning-layout-item>
+                                <lightning-layout-item size="3" class="slds-var-p-vertical_xx-large"></lightning-layout-item>
+                            </lightning-layout>
+                        </template>
+
+                    </div>
+
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </div>
+    </template>
+
+
+    <template if:true={isCreditControlModalVisible}>
+        <div class="custom-modal">
+            <section role="dialog" class="slds-modal slds-fade-in-open slds-modal_medium">
+                <div class="slds-modal__container">
+
+                    <header class="slds-modal__header">
+                        <span class="slds-modal__close">
+                            <lightning-icon icon-name="utility:close" variant="inverse" alternative-text="close" onclick={handleClose}></lightning-icon>
+                        </span>
+                        <h2 class="slds-text-heading_medium slds-hyphenate">Credit Control</h2>
+                    </header>
+
+                    <div class="slds-modal__content slds-is-relative slds-var-p-around_medium">
+                        <template if:true={showSpinner}>
+                            <lightning-spinner variant="brand"></lightning-spinner>
+                        </template>
+                        <lightning-layout horizontal-align="center">
+                            <lightning-layout-item size="4">
+                                <lightning-combobox name="fromYear" value={fromYear} options={yearOptions} onchange={handleChange}
+                                    placeholder="Select from year" variant="label-inline" label="From Year"></lightning-combobox>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="4">
+                                <lightning-combobox name="toYear" value={toYear} options={yearOptions} onchange={handleChange} placeholder="Select to year"
+                                    variant="label-inline" label="To Year"></lightning-combobox>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="4" class="slds-text-align_center">
+                                <lightning-button variant="brand" label="Get Credit Control" onclick={getCreditControl}></lightning-button>
+                            </lightning-layout-item>
+                        </lightning-layout>
+
+                        <template if:true={data}>
+                            <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+                                <thead>
+                                    <tr class="slds-line-height_reset">
+                                        <th scope="col">CR Date</th>
+                                        <th scope="col">Fiscal Year</th>
+                                        <th scope="col">Credit Control Area</th>
+                                        <th scope="col">Credit Limit</th>
+                                        <th scope="col">Currency</th>
+                                        <th scope="col">Update</th>
+                                        <th scope="col">Risk Category</th>
+                                        <th scope="col">REP Group</th>
+                                        <th scope="col">FY Variant</th>
+                                        <th scope="col">ALLCO Codes</th>
+                                        <th scope="col">Desc Control Area</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <template for:each={data} for:item="item" for:index="index">
+                                        <tr class="slds-hint-parent" key={item.index}>
+                                            <th scope="row">
+                                                <lightning-formatted-date-time value={item.CR_DATE}></lightning-formatted-date-time>
+                                            </th>
+                                            <th scope="row">{item.FISYR}</th>
+                                            <th scope="row">{item.CREDIT_CONTROL_AREA}</th>
+                                            <th scope="row">{item.CREDIT_LIMIT}</th>
+                                            <th scope="row">{item.CURRENCY}</th>
+                                            <th scope="row">{item.UPDATE}</th>
+                                            <th scope="row">{item.RISK_CATEGORY}</th>
+                                            <th scope="row">{item.REP_GROUP}</th>
+                                            <th scope="row">{item.FY_VARIANT}</th>
+                                            <th scope="row">{item.ALLCO_CODES}</th>
+                                            <th scope="row">{item.DESC_CONTROLAREA}</th>
+                                        </tr>
+                                    </template>
+                                </tbody>
+                            </table>
+                        </template>
+
+                        <template if:false={data}>
+                            <lightning-layout class="slds-var-p-vertical_xx-large">
+                                <lightning-layout-item size="3" class="slds-var-p-vertical_xx-large"></lightning-layout-item>
+                                <lightning-layout-item size="6" class="slds-var-p-vertical_xx-large">
+                                    <img src="/img/chatter/OpenRoad.svg" class="slds-illustration__svg slds-var-p-around_large" />
+                                </lightning-layout-item>
+                                <lightning-layout-item size="3" class="slds-var-p-vertical_xx-large"></lightning-layout-item>
+                            </lightning-layout>
+                        </template>
+
+                    </div>
+
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </div>
+    </template>
+
+
+    <template if:true={isReportsCustomerAgeingModalVisible}>
+        <div class="custom-modal">
+            <section role="dialog" class="slds-modal slds-fade-in-open slds-modal_medium">
+                <div class="slds-modal__container">
+
+                    <header class="slds-modal__header">
+                        <span class="slds-modal__close">
+                            <lightning-icon icon-name="utility:close" variant="inverse" alternative-text="close" onclick={handleClose}></lightning-icon>
+                        </span>
+                        <h2 class="slds-text-heading_medium slds-hyphenate">Reports Customer Ageing</h2>
+                    </header>
+
+                    <div class="slds-modal__content slds-is-relative slds-var-p-around_medium">
+                        <template if:true={showSpinner}>
+                            <lightning-spinner variant="brand"></lightning-spinner>
+                        </template>
+                        <lightning-layout horizontal-align="center">
+                            <lightning-layout-item size="4">
+                                <lightning-combobox name="fromYear" value={fromYear} options={yearOptions} onchange={handleChange}
+                                    placeholder="Select from year" variant="label-inline" label="From Year"></lightning-combobox>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="4">
+                                <lightning-combobox name="toYear" value={toYear} options={yearOptions} onchange={handleChange} placeholder="Select to year"
+                                    variant="label-inline" label="To Year"></lightning-combobox>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="4" class="slds-text-align_center">
+                                <lightning-button variant="brand" label="Get Customer Ageing" onclick={getCustomerAgeing}></lightning-button>
+                            </lightning-layout-item>
+                        </lightning-layout>
+
+                        <template if:true={data}>
+                            <table class="slds-table slds-table_bordered">
+                                <thead>
+                                    <tr class="slds-line-height_reset">
+                                        <th scope="col">Customer Name</th>
+                                        <th scope="col">Document Type</th>
+                                        <th scope="col">Posting Key</th>
+                                        <th scope="col">Special GL IND</th>
+                                        <th scope="col">Business Area</th>
+                                        <th scope="col">Fiscal Year</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <template for:each={data} for:item="item" for:index="index">
+                                        <tr class="slds-hint-parent" key={item.index}>
+                                            <th scope="row">{item.CUSTOMER_NAME}</th>
+                                            <th scope="row">{item.DOCUMENT_TYPE}</th>
+                                            <th scope="row">{item.POSTING_KEY}</th>
+                                            <th scope="row">{item.SPECIAL_GL_IND}</th>
+                                            <th scope="row">{item.BUSINESS_AREA}</th>
+                                            <th scope="row">{item.FISICAL_YEAR}</th>
+                                        </tr>
+                                    </template>
+                                </tbody>
+                            </table>
+                        </template>
+
+                        <template if:false={data}>
+                            <lightning-layout class="slds-var-p-vertical_xx-large">
+                                <lightning-layout-item size="3" class="slds-var-p-vertical_xx-large"></lightning-layout-item>
+                                <lightning-layout-item size="6" class="slds-var-p-vertical_xx-large">
+                                    <img src="/img/chatter/OpenRoad.svg" class="slds-illustration__svg slds-var-p-around_large" />
+                                </lightning-layout-item>
+                                <lightning-layout-item size="3" class="slds-var-p-vertical_xx-large"></lightning-layout-item>
+                            </lightning-layout>
+                        </template>
+
+                    </div>
+
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </div>
+    </template>
+
+
+</template>

@@ -1,0 +1,74 @@
+.common-notification-modal-slide-animation {
+    animation-duration: 1s;
+    animation-name: slide-in-modal;
+    /*
+    position: absolute;
+    margin-top: -32px;
+    right: 0;
+    */
+}
+
+
+.slds-backdrop_open {
+    transition-duration: 1s;
+}
+
+@keyframes slide-in-modal {
+    from {
+        /* margin-right: -300px; */
+        /* width: 200px; */
+        right: -320px;
+    }
+
+    to {
+        /* margin-right: 0px; */
+        /* width: 315px; */
+        right: 0;
+    }
+}
+
+
+
+
+.sidebar {
+    /* background: #4c5258; */
+    /* box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px; */
+    /* background: beige; */
+    /* background-color: var(--beige-background); */
+    /* background-color: #00000011; */
+    /* height: -webkit-fill-available; */
+    width: 40vw !important;
+    background-color: #fff;
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 9999;
+}
+
+.sidebar iframe {
+    height: 100%;
+}
+
+.sidebar .close-button-wrapper {
+    position: absolute;
+    top: 2vh;
+    right: 2vw;
+    background-color: red;
+    cursor: pointer;
+    /* font-size: 125%; */
+    /* z-index: 9001; */
+    /* transform: translate(-50px, 50vh); */
+    /* -webkit-transform: translate(-50px, 50vh); */
+    /* -moz-transform: translate(-50px, 50vh); */
+    /* -ms-transform: translate(-50px, 50vh); */
+    /* -o-transform: translate(-50px, 50vh); */
+}
+
+.close-button-wrapper div {
+    /* transform: rotate(-90deg); */
+    /* -webkit-transform: rotate(-90deg); */
+    /* -moz-transform: rotate(-90deg); */
+    /* -ms-transform: rotate(-90deg); */
+    /* -o-transform: rotate(-90deg); */
+}

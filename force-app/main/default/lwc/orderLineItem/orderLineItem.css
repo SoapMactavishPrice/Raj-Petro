@@ -1,0 +1,14 @@
+.slds-grid {
+    display: flex;
+}
+
+.slds-col {
+    flex: 1;
+    padding: 0 4rem;
+    /* Adjust the padding as needed */
+}
+
+.datatable-full-size {
+    width: auto;
+    text-wrap: wrap;
+}

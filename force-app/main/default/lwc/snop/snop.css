@@ -1,0 +1,105 @@
+.slds-truncate {
+    white-space: wrap;
+    font-weight: bold;
+}
+
+.freeze-col {
+    background-color: #E5E5E5;
+    left: 0;
+    position: sticky;
+    z-index: 9;
+}
+
+.frm-input-label {
+    width: 50%;
+    font-size: 12px;
+    /* font-weight: bold; */
+}
+
+.display label {
+    width: 45%;
+    font-weight: bold;
+}
+
+.display {
+    display: flex;
+}
+
+.filter-button {
+    display: flex;
+    width: 100%;
+    /* justify-content: space-evenly; */
+    justify-content: center;
+}
+
+/*  */
+.open {
+    width: 25% !important;
+    transition: width 1s ease-in-out !important;
+    height: 80vh !important;
+    overflow-y: scroll;
+    position: sticky;
+}
+
+.stage-left {
+    width: 0%;
+    height: auto;
+    transition: width 1s ease-in-out !important;
+    position: sticky;
+    top: 130px;
+}
+
+.mobileview {
+    height: auto;
+    z-index: 1;
+    width: 100% !important;
+    top: 0;
+    padding: 0;
+    overflow: scroll;
+    position: absolute;
+}
+
+.toggleicon {
+    /* padding: 0 10px; */
+    /* position: sticky;
+    top: 9rem;
+    z-index: 1; */
+    position: sticky;
+    top: 1rem;
+    z-index: 99;
+}
+
+.toggleicon-svg {
+    /* background-color: #E40D75; */
+    width: max-content;
+    border-radius: 5px;
+    height: 30px;
+    padding: 3px;
+    cursor: pointer;
+}
+
+.lightning-accordion-hide {
+    display: none;
+}
+
+
+.lightning-accordion-show {
+    z-index: 1;
+}
+
+.toggleicon {
+    padding: 0 10px;
+}
+
+.toggleicon-svg {
+    /* background-color: #E40D75; */
+    width: max-content;
+    border-radius: 5px;
+    height: 30px;
+    padding: 3px;
+    cursor: pointer;
+}
+
+/* .mobiledata {
+    width: min-content;
+} */

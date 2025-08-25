@@ -1,0 +1,59 @@
+/* Base styles for table */
+.slds-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* Responsive styles for mobile */
+@media (max-width: 768px) {
+    .slds-table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+    
+    .slds-table thead {
+        display: none;
+    }
+
+    .slds-table tbody, .slds-table tr, .slds-table td {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+		margin-bottom: 15px; /* Add space between rows */
+    }
+
+	.slds-table tr {
+        border: 1px solid #ddd; /* Add border around each row */
+        border-radius: 4px; /* Optional: rounded corners for each row */
+        overflow: hidden; /* Ensure the border is visible */
+        background-color: #fff; /* Optional: background color for better visibility */
+    }
+    
+    .slds-table td {
+        display: block;
+        width: 100%;
+        text-align: right;
+        position: relative;
+        padding: 10px 15px; /* Adjust padding inside cells */
+        border-bottom: 1px solid #ddd; /* Add border between cells */
+        box-sizing: border-box;
+    }
+
+	.slds-table td:last-child {
+        border-bottom: none; /* Remove bottom border for the last cell in each row */
+    }
+
+    .slds-table td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 0;
+        width: 50%;
+        padding-left: 10px;
+        font-weight: bold;
+        white-space: nowrap;
+        /* background-color: #f4f6f9; */
+        border-right: 1px solid #ddd;
+        box-sizing: border-box;
+    }
+}

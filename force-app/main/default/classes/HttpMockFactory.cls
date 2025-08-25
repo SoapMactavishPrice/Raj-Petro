@@ -1,0 +1,29 @@
+@isTest
+global class HttpMockFactory implements HttpCalloutMock{
+    global HTTPResponse respond(HTTPRequest req) {
+    
+         String jsonData;
+            String endpoint = req.getEndpoint();
+    
+            if(endpoint.contains('/ZSFDC_SO_CHANGE/SOC/?sap-client=999')){
+               jsonData = '[{"SFDC_ID":"801H2000001dPlaIAE","SALE_ORDER_NO":"0055011015","MSG_TYPE":"SUCCESS","MESSAGE":"Sales Order Number 0055011015 Created Successfully","ITEMS":[{"SFDC_LINE_ITEM_ID":"802H20000048cyCIAQ","DOC_NUM":"","ITEM_NUM":"000010","QTY":1000.000,"NET_VALUE":1503320000.00,"ITEM_CONDITION":[{"STEP_NUM": 10,"SFDC_LINE_ITEM_ID": "802H20000048cyCIAQ","SFDC_LINE_ITEM_CONDITION_ID": "a0qH2000002Ao9GIAS","RATE": 1503.32,"ITEM_NUM": "0","DOC_NUM": "","COND_VALUE": 1503320,"COND_UNIT": "L","COND_TYPE": "ZSPM","COND_NUM": "Selling Price Inc MOM","COND_CURRENCY": "USD","CAL_TYPE": "Quantity","Amount": 0}]}]}]';
+            }
+        
+             if(endpoint.contains('ZSFDC_SO_CREATE/SO/?sap-client=999')){
+                    jsonData = '[{"SFDC_ID":"801H2000001dPlaIAE","SALE_ORDER_NO":"0055011015","MSG_TYPE":"SUCCESS","MESSAGE":"Sales Order Number 0055011015 Created Successfully","ITEMS":[{"SFDC_LINE_ITEM_ID":"802H20000048cyCIAQ","DOC_NUM":"","ITEM_NUM":"000010","QTY":1000.000,"NET_VALUE":1503320000.00,"ITEM_CONDITION":[{"STEP_NUM": 10,"SFDC_LINE_ITEM_ID": "802H20000048cyCIAQ","SFDC_LINE_ITEM_CONDITION_ID": "a0qH2000002Ao9GIAS","RATE": 1503.32,"ITEM_NUM": "0","DOC_NUM": "","COND_VALUE": 1503320,"COND_UNIT": "L","COND_TYPE": "ZSPM","COND_NUM": "Selling Price Inc MOM","COND_CURRENCY": "USD","CAL_TYPE": "Quantity","Amount": 0}]}]}]';
+               }
+        
+         	if(endpoint.contains('zfd32/FD32/?sap-client=999&Customer=')){
+                    jsonData = '[{"CREDIT_LIMIT":30000000.00,"CREDIT_ACCOUNT":"0005007762","CUSTOMER_NAME":"Vaishnavi Agencies","CREDIT_LIMIT_USED":48,"CREDIT_EXPOSURE":14538593.52,"RISK_CATEGORY":"HIG","APPROVAL":"Approved"}]]';
+               }
+        if(endpoint.contains('zinvc/INV/?sap-client=999')){
+                    jsonData = '"[\r\n  {\r\n    \"ZDELIVERY\": [\r\n      {\r\n        \"DELIVERY\": \"0220000046\",\r\n        \"DEL_ITM_NO\": 10,\r\n        \"DEL_DATE\": \"2016-04-08\",\r\n        \"MATERIAL\": \"000000000400006475\",\r\n        \"MAT_DESC\": \"RAJ WAX 1080-BR CL SDH BG-33X15X6\",\r\n        \"DEL_QTY\": 0,\r\n        \"SAL_UOM\": \"KG\",\r\n        \"ITM_CAT\": \"ZMSO\",\r\n        \"PLANT\": \"1000\",\r\n        \"SO_NO\": \"0026000007\",\r\n        \"SO_ITM_NO\": 10,\r\n        \"DEL_BATCH\": \"\"\r\n      },\r\n      {\r\n        \"DELIVERY\": \"0220000046\",\r\n        \"DEL_ITM_NO\": 900004,\r\n        \"DEL_DATE\": \"2016-04-08\",\r\n        \"MATERIAL\": \"000000000400006475\",\r\n        \"MAT_DESC\": \"RAJ WAX 1080-BR CL SDH BG-33X15X6\",\r\n        \"DEL_QTY\": 3825,\r\n        \"SAL_UOM\": \"KG\",\r\n        \"ITM_CAT\": \"ZMSO\",\r\n        \"PLANT\": \"1000\",\r\n        \"SO_NO\": \"0026000007\",\r\n        \"SO_ITM_NO\": 10,\r\n        \"DEL_BATCH\": \"TW1080D481\"\r\n      },\r\n      {\r\n        \"DELIVERY\": \"0220000046\",\r\n        \"DEL_ITM_NO\": 900005,\r\n        \"DEL_DATE\": \"2016-04-08\",\r\n        \"MATERIAL\": \"000000000400006475\",\r\n        \"MAT_DESC\": \"RAJ WAX 1080-BR CL SDH BG-33X15X6\",\r\n        \"DEL_QTY\": 3950,\r\n        \"SAL_UOM\": \"KG\",\r\n        \"ITM_CAT\": \"ZMSO\",\r\n        \"PLANT\": \"1000\",\r\n        \"SO_NO\": \"0026000007\",\r\n        \"SO_ITM_NO\": 10,\r\n        \"DEL_BATCH\": \"TW1080D482\"\r\n      },\r\n      {\r\n        \"DELIVERY\": \"0220000046\",\r\n        \"DEL_ITM_NO\": 900006,\r\n        \"DEL_DATE\": \"2016-04-08\",\r\n        \"MATERIAL\": \"000000000400006475\",\r\n        \"MAT_DESC\": \"RAJ WAX 1080-BR CL SDH BG-33X15X6\",\r\n        \"DEL_QTY\": 1225,\r\n        \"SAL_UOM\": \"KG\",\r\n        \"ITM_CAT\": \"ZMSO\",\r\n        \"PLANT\": \"1000\",\r\n        \"SO_NO\": \"0026000007\",\r\n        \"SO_ITM_NO\": 10,\r\n        \"DEL_BATCH\": \"1000160001\"\r\n      }\r\n    ],\r\n    \"ZINVOICE\": [\r\n      {\r\n        \"INVOICE\": \"1601100013\",\r\n        \"ITM_NO\": 10,\r\n        \"DEL_NO\": \"0220000046\",\r\n        \"LINE_ITM_NO\": 900004,\r\n        \"INV_MATERIAL\": \"000000000400006475\",\r\n        \"INV_MAT_DESC\": \"RAJ WAX 1080-BR CL SDH BG-33X15X6\",\r\n        \"QTY\": 3825,\r\n        \"SALES_UOM\": \"KG\",\r\n        \"ITM_CAT\": \"ZMSO\",\r\n        \"PLANT\": \"1000\",\r\n        \"SO_NO\": \"0\",\r\n        \"SO_ITM_NO\": 10,\r\n        \"BATCH\": \"TW1080D481\"\r\n      },\r\n      {\r\n        \"INVOICE\": \"1601100013\",\r\n        \"ITM_NO\": 11,\r\n        \"DEL_NO\": \"0220000046\",\r\n        \"LINE_ITM_NO\": 900005,\r\n        \"INV_MATERIAL\": \"000000000400006475\",\r\n        \"INV_MAT_DESC\": \"RAJ WAX 1080-BR CL SDH BG-33X15X6\",\r\n        \"QTY\": 3950,\r\n        \"SALES_UOM\": \"KG\",\r\n        \"ITM_CAT\": \"ZMSO\",\r\n        \"PLANT\": \"1000\",\r\n        \"SO_NO\": \"0\",\r\n        \"SO_ITM_NO\": 10,\r\n        \"BATCH\": \"TW1080D482\"\r\n      },\r\n      {\r\n        \"INVOICE\": \"1601100013\",\r\n        \"ITM_NO\": 12,\r\n        \"DEL_NO\": \"0220000046\",\r\n        \"LINE_ITM_NO\": 900006,\r\n        \"INV_MATERIAL\": \"000000000400006475\",\r\n        \"INV_MAT_DESC\": \"RAJ WAX 1080-BR CL SDH BG-33X15X6\",\r\n        \"QTY\": 1225,\r\n        \"SALES_UOM\": \"KG\",\r\n        \"ITM_CAT\": \"ZMSO\",\r\n        \"PLANT\": \"1000\",\r\n        \"SO_NO\": \"0\",\r\n        \"SO_ITM_NO\": 10,\r\n        \"BATCH\": \"1000160001\"\r\n      }\r\n    ]\r\n  }\r\n]"';
+               }
+            HttpResponse res = new HttpResponse();
+            res.setHeader('Content-Type','application/json');
+            res.setBody(jsonData);
+            res.setStatusCode(200);
+            return res;     
+    }      
+    
+}

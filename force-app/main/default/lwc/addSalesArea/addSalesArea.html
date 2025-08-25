@@ -1,0 +1,113 @@
+<template>
+    <!-- <h3>hellooo !!! Add Fee Plan LWC </h3> -->
+    <div if:true={showSpinner} class="exampleHolder">
+      <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+    </div>
+  
+    <lightning-card title="">
+      <h3 slot="title"> Add Sales Area </h3>
+      <lightning-layout multiple-rows>
+        <lightning-layout-item size="12" small-device-size="12" medium-device-size="11" large-device-size="11">
+          <lightning-layout multiple-rows>
+            <lightning-layout-item size="12" small-device-size="1" medium-device-size="3" large-device-size="3"
+              padding="around-small">
+              <lightning-combobox name="Customer Sales Area" data-name="variant" label="Customer Sales Area" value={customerSalesAreaValue}
+                placeholder="Select Customer Sales Area" options={customerSalesOptions} onchange={handleCustomerAreaChange} required>
+              </lightning-combobox>
+            </lightning-layout-item>
+          </lightning-layout>
+        </lightning-layout-item>
+        <lightning-layout-item size="12" small-device-size="12" medium-device-size="1" large-device-size="1"
+          padding="around-small">
+          <lightning-button-icon onclick={reset} class="slds-m-left_xx-small" icon-name="utility:refresh"
+            variant="border-filled" label="Reset Filter" alternative-text="Reset filter's" title="Reset Filter's">
+          </lightning-button-icon>
+        </lightning-layout-item>
+      </lightning-layout>
+      
+  
+      <template if:true={insListFlag}>
+        <div style="padding-left: 10px; padding-right: 10px;"></div>
+        <div style="font-size: 25px; padding-top: 15px; text-align: center;">
+          <strong>Available Customer Sales Area Line Item</strong>
+        </div>
+        <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-m-top_large">
+          <thead>
+            <tr class="slds-line-height_reset">
+              <th class="" scope="col" style="background-color: #642156; color: #fff;">
+                <div class="slds-truncate" title="Name">Name</div>
+              </th>
+              <th class="" scope="col" style="background-color: #642156; color: #fff;">
+                <div class="slds-truncate" title="Account">Account</div>
+              </th>
+              <th class="" scope="col" style="background-color: #642156; color: #fff;">
+                <div class="slds-truncate" title="Sales Organization">Sales Organization</div>
+              </th>
+              <th class="" scope="col" style="background-color: #642156; color: #fff;">
+                <div class="slds-truncate" title="Distriution Channel">Distriution Channel</div>
+              </th>
+              <th class="" scope="col" style="background-color: #642156; color: #fff;">
+                <div class="slds-truncate" title="Division">Division</div>
+              </th>
+            </tr>
+          </thead>
+          <tbody if:true={customerSalesAreaLineList}>
+            <tr for:each={customerSalesAreaLineList} for:item="v" for:index="vindex" key={v.Id} data-id={v.Id}>
+              <th scope="col">
+                <div class="slds-truncate" title="Name" if:true={v.Name}>
+                  {v.Name}</div>
+              </th>
+              <th scope="col">
+                <div class="slds-truncate" title="Account">
+                  {v.AccountName}</div>
+              </th>
+              <th scope="col">
+                <div class="slds-truncate" title="Sales Organization" if:true={v.Sales_Organization_c}>
+                  {v.Sales_Organization_c}</div>
+              </th>
+              <th scope="col">
+                <div class="slds-truncate" title="Distriution Channel" if:true={v.Distribution_Channel_c}>
+                  {v.Distribution_Channel_c}</div>
+              </th>
+              <th scope="col">
+                <div class="slds-truncate" title="Division" if:true={v.Division_c}>
+                  {v.Division_c}</div>
+              </th>
+            </tr>
+          </tbody>
+        </table>
+        <lightning-layout class="slds-m-top_xx-small">
+          <lightning-layout-item size="12" small-device-size="12" medium-device-size="12" large-device-size="12"
+            class="slds-align_absolute-center">
+            <button class="slds-m-horizontal_small slds-button slds-button_brand" title="Assign" disabled={disableButton}
+              onclick={submit}>Save</button>
+            <lightning-button variant="brand" label="Cancel" class="slds-m-horizontal_small" title="Cancel"
+              onclick={navigateToRecordPage}></lightning-button>
+          </lightning-layout-item>
+        </lightning-layout>
+      </template>
+  
+  
+      <template if:false={customerSalesAreaLineList}>
+        <div class="slds-grid slds-gutters slds-wrap slds-p-horizontal_small slds-m-top_xx-large slds-m-bottom_x-large">
+          <div class="slds-col slds-size_3-of-12"></div>
+          <div class="slds-col slds-size_6-of-12">
+            <div class="slds-illustration slds-illustration_large" aria-hidden="true">
+              <img src="/img/chatter/OpenRoad.svg" class="slds-illustration__svg" alt="" />
+              <div class="slds-text-color_weak">
+                <!-- <h3 class="slds-text-heading_medium">data Status View</h3> -->
+                <h3 class="slds-text-heading_medium">.</h3>
+              </div>
+              <div class="slds-text-color_weak slds-m-top_medium">
+                <lightning-button variant="brand" label="Cancel" class="slds-m-horizontal_small" title="Cancel"
+                  onclick={navigateToRecordPage}></lightning-button>
+              </div>
+            </div>
+          </div>
+          <div class="slds-col slds-size_3-of-12"></div>
+        </div>
+      </template>
+    </lightning-card>
+  
+  
+  </template>

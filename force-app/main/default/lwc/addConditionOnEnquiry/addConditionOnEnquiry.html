@@ -1,0 +1,262 @@
+<template>
+    <div if:true={showSpinner}>
+        <lightning-spinner alternative-text="Loading" size="medium" class="loader"></lightning-spinner>
+    </div>
+
+    <header class="slds-modal__header">
+        <h2 class="slds-text-heading_medium slds-hyphenate">All Items</h2>
+    </header>
+    <!-- Modal/Popup Box LWC body starts here -->
+
+    <div class="slds-modal__content slds-p-around_medium">
+        <div style="margin-bottom: 5px;"><b>Quote Name:</b> {enqName}</div>
+        <template if:true={hasData}>
+            <article class="slds-card custom-slds-card-block" style="background: white;margin-left: 0px;">
+                <div class="slds-card__header slds-grid">
+                    <header class="slds-media slds-media_center slds-has-flexi-truncate header-scroll">
+                        <div class="slds-media__body div-scroll custom-table-fixed-height">
+                            <table
+                                class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_col-bordered slds-border_left slds-border_right common-tablefont-size">
+                                <thead>
+                                    <tr class="slds-line-height_reset">
+                                        <th class="mobile-asn-table-data common-css-table-header text-center fixed-table-header"
+                                            scope="col">
+                                            <div class="slds-truncate">Item Name</div>
+                                        </th>
+                                        <th class="mobile-asn-table-data common-css-table-header text-center fixed-table-header"
+                                            scope="col">
+                                            <div class="slds-truncate">Item Description</div>
+                                        </th>
+                                        <th class="mobile-asn-table-data common-css-table-header text-center fixed-table-header"
+                                            scope="col">
+                                            <div class="slds-truncate">Remark</div>
+                                        </th>
+                                        <th class="mobile-asn-table-data common-css-table-header text-center fixed-table-header"
+                                            scope="col">
+                                            <div class="slds-truncate">Quantity</div>
+                                        </th>
+                                        <th class="mobile-asn-table-data common-css-table-header text-center fixed-table-header"
+                                            scope="col">
+                                            <div class="slds-truncate">UOM</div>
+                                        </th>
+                                        <th class="mobile-asn-table-data common-css-table-header text-center fixed-table-header"
+                                            scope="col">
+                                            <div class="slds-truncate">Sales Price</div>
+                                        </th>
+
+                                        <th class="mobile-asn-table-data common-css-table-header text-center fixed-table-header"
+                                            scope="col">
+                                            <div class="slds-truncate">Discount</div>
+                                        </th>
+
+                                        <th class="mobile-asn-table-data common-css-table-header text-center fixed-table-header"
+                                            scope="col">
+                                            <div class="slds-truncate">Total Value</div>
+                                        </th>
+
+                                        <th class="mobile-asn-table-data common-css-table-header text-center fixed-table-header"
+                                            scope="col">
+                                            <div class="slds-truncate">Conditions</div>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <template for:each={lineItemList} for:item="cli" for:index="index">
+                                        <tr class="slds-hint-parent" key={cli.Product2Id}>
+                                            <td style="padding: 5px !important">
+                                                {cli.Product2.Name}
+                                            </td>
+                                            <td style="padding: 5px !important"
+                                                class="mobile-asn-table-data text-right">
+                                                {cli.Description}
+                                            </td>
+                                            <td style="padding: 5px !important">
+                                                Remark
+                                            </td>
+                                            <td style="text-align: right;">
+                                                {cli.Quantity}
+                                            </td>
+                                            <td style="text-align: center;">
+                                                {cli.Sales_UOM__r.Name}
+                                            </td>
+                                            <td style="text-align: right;">
+                                                {cli.CurrencyIsoCode} {cli.UnitPrice}
+                                            </td>
+
+                                            <td style="text-align: right;">
+                                                {cli.Discount}
+                                            </td>
+                                            <td style="text-align: right;">
+                                                {cli.CurrencyIsoCode} {cli.TotalPrice}
+                                            </td>
+
+                                            <td class="slds-align_absolute-center">
+                                                <div>
+                                                    <lightning-button-icon icon-name="utility:freeze_column"
+                                                        data-id={cli.Id} onclick={addCondition} data-clid={cli.Id}
+                                                        data-index={index} class="slds-m-right_medium">
+                                                    </lightning-button-icon>
+
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </template>
+                                </tbody>
+
+                            </table>
+                        </div>
+                    </header>
+                </div>
+            </article>
+            <footer class="slds-modal__footer">
+                <button class="slds-button slds-button_brand" onclick={goToEnquiry} title="back">Back</button>
+            </footer>
+        </template>
+    </div>
+
+
+
+    <template if:true={showCondition}>
+
+        <!-- Modal/Popup Box LWC starts here -->
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+            aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container" style="max-width: 72rem;width:90%;">
+                <!-- Modal/Popup Box LWC header here -->
+                <header class="slds-modal__header">
+                    <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">Conditions</h2>
+                </header>
+                <!-- Modal/Popup Box LWC body starts here -->
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                    <div style="margin-left: 12px;"><b>Product Name:</b>
+                        {curProduct.Product2.Name},&nbsp;&nbsp;<b>Quantity:</b>
+                        {curProduct.Quantity},&nbsp;&nbsp;<b>Unit Price:</b> {curProduct.UnitPrice}</div>
+                    <article class="slds-card custom-slds-card-block" style="background: white;margin-left: 0px;">
+                        <div class="slds-card__header slds-grid">
+                            <header class="slds-media slds-media_center slds-has-flexi-truncate header-scroll">
+                                <div class="slds-media__body div-scroll custom-table-fixed-height">
+                                    <table
+                                        class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_col-bordered slds-border_left slds-border_right common-tablefont-size">
+                                        <thead>
+                                            <tr class="slds-line-height_reset">
+                                                <th class="mobile-asn-table-data common-css-table-header text-center fixed-table-header"
+                                                    scope="col">
+                                                    <div class="slds-truncate">Step No</div>
+                                                </th>
+                                                <th class="mobile-asn-table-data common-css-table-header text-center fixed-table-header"
+                                                    scope="col">
+                                                    <div class="slds-truncate">Condition Name</div>
+                                                </th>
+                                                <th class="mobile-asn-table-data common-css-table-header text-center fixed-table-header"
+                                                scope="col">
+                                                <div class="slds-truncate">Condition Type</div>
+                                                 </th>
+                                                <th class="mobile-asn-table-data common-css-table-header text-center fixed-table-header"
+                                                    scope="col">
+                                                    <div class="slds-truncate">Type</div>
+                                                </th>
+                                                <th class="mobile-asn-table-data common-css-table-header text-center fixed-table-header"
+                                                    scope="col">
+                                                    <div class="slds-truncate" style="width:90px;text-align:center;">
+                                                        Input</div>
+                                                </th>
+
+                                                <th class="mobile-asn-table-data common-css-table-header text-center fixed-table-header"
+                                                    scope="col">
+                                                    <div class="slds-truncate">Quantity</div>
+                                                </th>
+                                                <th class="mobile-asn-table-data common-css-table-header text-center fixed-table-header"
+                                                    scope="col">
+                                                    <div class="slds-truncate">Document Amount</div>
+                                                </th>
+                                                <th class="mobile-asn-table-data common-css-table-header text-center fixed-table-header"
+                                                    scope="col">
+                                                    <div class="slds-truncate">Exchange Rate</div>
+                                                </th>
+                                                <th class="mobile-asn-table-data common-css-table-header text-center fixed-table-header"
+                                                    scope="col">
+                                                    <div class="slds-truncate">Total Amount</div>
+                                                </th>
+                                                <th class="mobile-asn-table-data common-css-table-header text-center fixed-table-header"
+                                                    scope="col">
+                                                    <div class="slds-truncate">From Step</div>
+                                                </th>
+                                                <th class="mobile-asn-table-data common-css-table-header text-center fixed-table-header"
+                                                    scope="col">
+                                                    <div class="slds-truncate">To Step</div>
+                                                </th>
+                                                <th class="mobile-asn-table-data common-css-table-header text-center fixed-table-header"
+                                                    scope="col">
+                                                    <div class="slds-truncate">Plus/Minus</div>
+                                                </th>
+
+
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <template for:each={conditionList} for:item="cn" for:index="index">
+                                                <tr class="slds-hint-parent" key={cn.id}>
+                                                    <td class="mobile-asn-table-data text-right">
+                                                        {cn.Step_No__c}
+                                                    </td>
+                                                    <td style="padding: 5px !important"
+                                                        class="mobile-asn-table-data text-right">
+                                                        {cn.Name}
+                                                    </td>
+                                                    <td style="padding: 5px !important">
+                                                        {cn.Condition_Type__c}
+                                                    </td>
+                                                    <td style="padding: 5px !important">
+                                                        {cn.Calculation_Type__c}
+                                                    </td>
+
+                                                    <td style="width:100px" class="mobile-asn-table-data text-right">
+                                                        <lightning-input type="number" onchange={doCalculation}
+                                                            data-index={index} disabled={cn.Manual_Entry__c}
+                                                            step="0.01">
+                                                        </lightning-input>
+                                                    </td>
+
+                                                    <td style="text-align: right;">
+                                                        {cn.Quantity__c}
+                                                    </td>
+                                                    <td style="text-align: right;">
+                                                        {cn.CurrencyIsoCode} {cn.Document_Amount__c}
+                                                    </td>
+
+                                                    <td style="text-align: right;">
+                                                        {cn.Exchange_Rate__c}
+                                                    </td>
+                                                    <td style="text-align: right;">
+                                                        INR {cn.Amount__c}
+                                                    </td>
+                                                    <td style="text-align: center;">
+                                                        {cn.From_Step_No__c}
+                                                    </td>
+                                                    <td style="text-align: center;">
+                                                        {cn.To_Step_No__c}
+                                                    </td>
+                                                    <td style="text-align: center;">
+                                                        {cn.PlusMinus__c}
+                                                    </td>
+
+                                                </tr>
+                                            </template>
+                                        </tbody>
+
+                                    </table>
+                                </div>
+                            </header>
+                        </div>
+                    </article>
+                </div>
+                <!-- Modal/Popup Box LWC footer starts here -->
+                <footer class="slds-modal__footer">
+                    <button class="slds-button slds-button_brand" onclick={saveData} title="OK">Save</button>
+                    <button class="slds-button slds-button_brand" onclick={cancel} title="OK">Cancel</button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

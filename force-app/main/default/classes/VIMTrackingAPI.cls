@@ -1,0 +1,240 @@
+public with sharing class VIMTrackingAPI {
+    public VIMTrackingAPI() {
+        
+    }
+    
+    public static String getToken(){
+        
+        HttpUtils.APIparamter apiparam=HttpUtils.getAPIdetails('VimAuth');
+        API_Log__c apiLog = new API_Log__c();
+
+        apiLog.Log_Name__c='VimAuth';
+
+        String username=label.vimUsername;
+        String password=label.vimPassword;
+        String token='';
+        
+        String endpoint='';
+        
+        map<String,String> pMap = new    map<String,String>();
+        pMap.put('username',username);
+        pMap.put('password',password);
+        
+          
+        HttpRequest request = new HttpRequest();
+        request.setEndpoint(apiparam.endpoint);
+        request.setMethod(apiparam.method);
+        request.setHeader('Content-Type', 'application/json'); // Adjust content type as needed
+        
+        // Set the OAuth token in the request header
+        //request.setHeader('Authorization', 'OAuth ' + oAuthToken);
+        
+        request.setBody(JSON.serialize(pMap));
+        request.setTimeOut(120000);
+        
+        Http http = new Http();
+        HttpResponse response = http.send(request);
+
+           apiLog.Response_Code__c=response.getStatus();
+           apiLog.Status__c=String.valueOf(response.getStatusCode());
+           
+        
+        // return response;
+        
+        
+        if (response.getStatusCode()==200) {
+
+       
+            VimAuth vimauth= vimAuthParse(response.getBody());
+            if(vimauth.status==200){
+            token=vimauth.data.token;
+            apiLog.Response__c=response.getBody();
+            }else {
+                 throw new CustomException('Error in getting token : - ' + vimauth.message);
+            }
+        }else{
+                  throw new CustomException('Error in getting token : - ' + response.getStatusCode()+':'+response.getStatus() );
+        }
+        
+       // insert apiLog;
+        System.debug('Token='+token);
+        return token;
+    }
+    
+    
+    
+    
+    //To get Status
+    @AuraEnabled
+    public static String getTrackingStatus(String customer_code,String invoice_numbers){
+
+     API_Log__c apiLog = new API_Log__c();
+     apiLog.Log_Name__c='VimLiveTracking';
+         List<cls_invoices_details> invoiceDetailList= new List<cls_invoices_details>();
+
+         HttpUtils.APIparamter apiparam=HttpUtils.getAPIdetails('VimLiveTracking');
+        String token = getToken();
+        
+        if (String.isBlank(token)) {
+              throw new CustomException('Error in getting token ');
+        }
+        
+       //String endpoint='https://<host-name> /api/v1/integrations/tracking-status?customer_code='+customer_code+'&invoice_numbers='+ invoice_numbers;
+        
+        String endpoint=apiparam.endpoint+'?customer_code='+customer_code+'&invoice_numbers='+ invoice_numbers;
+        map<String,Object> mapResp = new Map<String,Object>();
+        // List<String> invoiceNumList = invoice_numbers.split(',');
+        //  map<String,Object> mapResp = new Map<String,Object>();
+
+        //  for (String invNum : invoiceNumList) {
+        //     mapResp.put(invNum, '');
+        //  }
+
+        
+        String requestBody='';
+        
+        
+        HttpRequest request = new HttpRequest();
+        request.setEndpoint(endpoint);
+        request.setMethod(apiparam.method);
+        request.setHeader('Content-Type', 'application/json'); // Adjust content type as needed
+        
+        // Set the OAuth token in the request header
+        request.setHeader('token',token);
+        
+        //  request.setBody(JSON.serialize(pMap));
+        request.setTimeOut(120000);
+        
+        Http http = new Http();
+        HttpResponse response = http.send(request);
+        apiLog.Response__c=response.getBody();
+
+    
+
+        
+        // return response;
+        
+         // mapResp.put('Status', '300');
+        if (response.getStatusCode()==200) {
+            VimJson dataList=parse(response.getBody());
+             System.debug(JSON.serialize(dataList));
+            if (dataList.status==200) {
+              //   mapResp.put('Status', '200');
+
+                
+                for (cls_invoices_details c_inv_data : dataList.data.invoices_details) {
+                    System.debug(c_inv_data);
+                    
+                if (String.isNotBlank(c_inv_data.tracking_link) ){
+                  //   mapResp.put(c_inv_data.invoice_number, c_inv_data.tracking_link);
+                }
+                
+                   invoiceDetailList.add(c_inv_data);
+                }
+              //  mapResp.put('invoice_details', invoiceDetailList);
+            }
+            // else {
+            //    // mapResp.put('Status', '400');
+            // }
+        }
+
+
+        insert apiLog;
+        System.debug(JSON.serialize(invoiceDetailList));
+        return JSON.serialize(invoiceDetailList);
+    }
+    //
+    //Generated by AdminBooster
+    //
+    public static VimJson parse(String json){
+        return (VimJson) System.JSON.deserialize(json, VimJson.class);
+    }
+    public class VimJson{
+        public String message;  //Success
+        public Integer status;  //200
+        public cls_data data;
+        
+        
+        
+        // static testMethod void testParse() {
+        //  String json=        '{"message":"Success","status":200,"data":{"dealer_code":" ","dealer_name":" ","invoices_details":[{"from":"","to":"","vehicle_number":"","driver_name":" ","driver_phone_number":"","tracking_link":"https://cutt.ly/e982d43944","status_body":{"current_status":"","status":"","last_known_location":"","latitude":"","longitude":"","last_known_date_time":"","distance_covered":"","eta":"","arrived_date_time":"","trip_closed_date_time":""},"invoice_number":""}]}}';
+        //  VimJson obj = parse(json);
+        //  System.assert(obj != null);
+        // }
+    }
+    
+    class cls_data {
+        public String dealer_code;  // 
+        public String dealer_name;  // 
+        public cls_invoices_details[] invoices_details;
+    }
+    class cls_invoices_details {
+         // public String from; //
+        public String to;   //
+        public String vehicle_number;   //
+        public String driver_name;  // 
+        public String driver_phone_number;  //
+        public String tracking_link;    //https://cutt.ly/e982d43944
+        public cls_status_body status_body;
+        public String invoice_number;   //
+        public String status_code;
+        public String message;
+        
+
+    }
+    class cls_status_body {
+        public String current_status;   //
+        public String status;   //
+        public String last_known_location;  //
+        public String latitude; //
+        public String longitude;    //
+        public String last_known_date_time; //
+        public String distance_covered; //
+        public String eta;  //
+        public String arrived_date_time;    //
+        public String trip_closed_date_time;    //
+    }
+
+
+
+
+ /** For Vim Auth token */
+
+ 
+
+public class VimAuth{
+	public Integer status;	//200
+	public String message;	//Token generated successfully!!
+	public Double system_time;	//1713252346994
+	public cls_Auth_data data;
+	
+/*
+	static testMethod void testParse() {
+		String json=		'{'+
+		'    "status": 200,'+
+		'    "message": "Token generated successfully!!",'+
+		'    "system_time": 1713252346994,'+
+		'    "data": {'+
+		'        "exists": true,'+
+		'        "token": "4c9e8f4325f34a73a58a64db6c987519"'+
+		'    }'+
+		'}';
+		VimAuth obj = parse(json);
+		System.assert(obj != null);
+	}*/
+}
+
+class cls_Auth_data {
+		public boolean exists;
+		public String token;	//4c9e8f4325f34a73a58a64db6c987519
+	}
+	public static VimAuth vimAuthParse(String json){
+		return (VimAuth) System.JSON.deserialize(json, VimAuth.class);
+	}
+    
+     public class APIparamter{
+        public string endpoint;
+        public string method;
+        public string accessToken;
+    }
+}
